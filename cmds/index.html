@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>指令手册 · 哈密瓜SMP</title>
+<meta name="description" content="哈密瓜SMP生存服指令手册：私信、传送、屏蔽、聊天可见性等全部玩家指令说明。">
+<link rel="canonical" href="https://mc-find.de5.net/cmds/">
+<link rel="icon" href="../favicon.png">
+<style>
+:root{--bg:#0a0c12;--card:#151c26;--line:#2b3644;--tx:#e8ecf4;--dim:#a9b6c6;--cy:#00d4ff;--pu:#7b2ff7;--grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--mono:Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 0%,rgba(123,47,247,.18),transparent 50%),radial-gradient(ellipse at 88% 8%,rgba(0,212,255,.12),transparent 50%)}
+header{padding:50px 0 24px;text-align:center}
+.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.45);border-radius:99px;font-size:13px;color:#7de8ff;letter-spacing:2px}
+h1{font-size:36px;margin:14px 0 6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.sub{color:var(--dim);font-size:15px}
+section{padding:28px 0}
+h2{font-size:22px;margin-bottom:14px}
+h2::after{content:"";display:block;width:36px;height:3px;background:var(--grad);border-radius:2px;margin-top:6px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
+.cmd code{font-family:var(--mono);color:#7de8ff;font-size:16px;font-weight:700}
+.cmd p{color:var(--dim);font-size:14px;margin-top:4px}
+.cmd .alt{color:#5b6b84;font-size:13px}
+a.back{display:inline-block;margin-top:10px;color:#7de8ff;text-decoration:none;font-size:14px}
+footer{text-align:center;padding:30px 0;color:#5b6b84;font-size:13px;border-top:1px solid var(--line);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header class="wrap">
+  <div class="badge">COMMANDS</div>
+  <h1>指令手册</h1>
+  <p class="sub">进服后聊天框输入即可 · 带括号的换成实际内容</p>
+  <a class="back" href="/">← 返回主页</a>
+</header>
+<div class="wrap">
+
+<section>
+  <h2>💬 私信</h2>
+  <div class="cmd"><code>/msg 玩家名 消息</code><p>给指定玩家发私信，别人看不到</p><p class="alt">等价：/低语 · /pm · /w</p></div>
+  <div class="cmd"><code>/r 消息</code><p>回复最近一个给你发私信的玩家</p><p class="alt">等价：/reply · /l · 注意可能发错人，确认时用 /msg</p></div>
+</section>
+
+<section>
+  <h2>🔇 屏蔽</h2>
+  <div class="cmd"><code>/ignore 玩家名</code><p>暂时屏蔽某玩家的消息（定期自动解除）</p></div>
+  <div class="cmd"><code>/ignorehard 玩家名</code><p>永久屏蔽并保存，再输一次解除</p></div>
+  <div class="cmd"><code>/ignorelist</code><p>查看你的永久屏蔽列表</p></div>
+  <div class="cmd"><code>/ignoredeathmsgs 玩家名</code><p>隐藏某玩家的死亡播报</p></div>
+</section>
+
+<section>
+  <h2>👁️ 聊天可见性</h2>
+  <div class="cmd"><code>/togglechat</code><p>开关全局聊天显示</p></div>
+  <div class="cmd"><code>/toggleprivatemsgs</code><p>开关私信显示</p></div>
+  <div class="cmd"><code>/toggledeathmsgs</code><p>开关死亡播报（本次在线有效）</p></div>
+  <div class="cmd"><code>/toggledeathmsgshard</code><p>永久开关死亡播报（下线也记住）</p></div>
+</section>
+
+<section>
+  <h2>🏠 传送</h2>
+  <div class="cmd"><code>/sethome 名字</code><p>把你站的地方设为家</p></div>
+  <div class="cmd"><code>/home 名字</code><p>传送回家</p></div>
+  <div class="cmd"><code>/spawn</code><p>传送回出生点</p></div>
+  <div class="cmd"><code>/tpa 玩家名</code><p>申请传送到某玩家身边（对方 /tpaccept 同意）</p></div>
+</section>
+
+<section>
+  <h2>🛠️ 其他</h2>
+  <div class="cmd"><code>/kill</code><p>立刻结束自己（卡在地形里自救用）</p></div>
+  <div class="cmd"><code>/help</code><p>查看全部可用指令</p></div>
+</section>
+</div>
+<footer>哈密瓜SMP · 指令随插件更新 · © 2026</footer>
+</body>
+</html>
