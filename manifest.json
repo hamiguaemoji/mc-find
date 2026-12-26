@@ -1,0 +1,12 @@
+{
+  "name": "哈密瓜生存服",
+  "short_name": "哈密瓜MC",
+  "description": "免费公益 Minecraft Java 生存服，24小时在线",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0c12",
+  "theme_color": "#0a0c12",
+  "icons": [
+    {"src": "favicon.png", "sizes": "192x192", "type": "image/png"}
+  ]
+}

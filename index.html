@@ -2,66 +2,118 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>哈密瓜生存服 · 24小时在线 Java 服务器</title>
-<meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器，1.21.11 Paper，24小时在线，正版离线双通。地址 mc-find.de5.net">
-<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,1.21.11,Paper,哈密瓜,mc-find">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>哈密瓜生存服 · 24小时在线 Minecraft Java 服务器</title>
+<meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器。Paper 1.21.11 稳定版，24小时在线，正版离线双通，广州机房 BBR 加速直连。地址 mc-find.de5.net，复制即玩。">
+<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,1.21.11,Paper,哈密瓜生存服,mc-find,MC开服">
+<link rel="canonical" href="https://mc-find.de5.net/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="哈密瓜生存服 · 24小时在线">
+<meta property="og:description" content="免费公益 Minecraft Java 生存服，Paper 1.21.11，正版离线双通，广州机房 20ms 直连。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mc-find.de5.net/">
 <style>
-:root{--bg:#0a0c12;--card:rgba(255,255,255,.07);--grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--gold:#ffc94d;--ok:#3ee08f}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:#e8ecf4;font-family:"MiSans","PingFang SC",sans-serif;line-height:1.7}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px}
-header{padding:70px 0 40px;text-align:center;background:radial-gradient(ellipse at top,rgba(123,47,247,.25),transparent 60%),radial-gradient(ellipse at top right,rgba(0,212,255,.15),transparent 55%)}
-.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.5);border-radius:99px;font-size:13px;color:#7de8ff;letter-spacing:2px}
+:root{--bg:#0a0c12;--card:#151c26;--card2:#1a2331;--line:#2b3644;
+      --tx:#e8ecf4;--dim:#a9b6c6;--cy:#00d4ff;--pu:#7b2ff7;--ok:#3ee08f;--gold:#ffc94d;
+      --grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--mono:Consolas,"JetBrains Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+      background:radial-gradient(ellipse at 12% 0%,rgba(123,47,247,.2),transparent 50%),
+                 radial-gradient(ellipse at 88% 8%,rgba(0,212,255,.14),transparent 50%)}
+.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.45);border-radius:99px;font-size:13px;color:#7de8ff;letter-spacing:2px}
 h1{font-size:44px;margin:18px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-.sub{color:#9aa7bd;font-size:16px}
-.ipcard{margin:28px auto 0;max-width:560px;background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
-.ipcard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(0,212,255,.08) 50%,transparent 70%);animation:sheen 4s infinite}
+.sub{color:var(--dim);font-size:16px}
+header{padding:64px 0 36px;text-align:center;position:relative;overflow:hidden}
+#particles{position:absolute;inset:0;opacity:.5}
+header .inner{position:relative}
+.ipcard{margin:26px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
+.ipcard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(0,212,255,.09) 50%,transparent 70%);animation:sheen 4s infinite}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.ip{font-family:Consolas,monospace;font-size:26px;color:#7de8ff;font-weight:700}
-.ip small{font-size:13px;color:#9aa7bd;font-weight:400;display:block;margin-top:4px}
-.status{margin:16px auto 0;max-width:560px;font-size:14px;color:#9aa7bd}
-.status .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#888;vertical-align:middle}
-.status.on .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 1.5s infinite}
+.ip{font-family:var(--mono);font-size:25px;color:#7de8ff;font-weight:700}
+.ip small{font-size:13px;color:var(--dim);font-weight:400;display:block;margin-top:4px}
+.copybtn{margin-top:14px;display:inline-block;background:var(--grad);color:#fff;border:none;font-size:14px;font-weight:700;padding:11px 26px;border-radius:12px;cursor:pointer;font-family:inherit}
+.copybtn:active{opacity:.8}
+.status{margin:16px auto 0;max-width:560px;font-size:14px;color:var(--dim)}
+.status .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#666;vertical-align:middle}
+.status.on .dot{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.5s infinite}
 .status.off .dot{background:#ff6b6b}
 @keyframes pulse{50%{opacity:.5}}
-section{padding:44px 0}
-h2{font-size:26px;margin-bottom:6px}
+.dash{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.dash .d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;min-width:110px}
+.dash .d b{display:block;font-size:22px;color:#7de8ff;font-family:var(--mono)}
+.dash .d span{font-size:12px;color:var(--dim)}
+section{padding:46px 0}
+h2{font-size:27px;margin-bottom:6px}
 h2::after{content:"";display:block;width:44px;height:3px;background:var(--grad);border-radius:2px;margin-top:8px}
 .grid{display:grid;gap:14px;margin-top:22px}
-@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 22px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .card b{color:#7de8ff}
 .card .ico{font-size:26px}
+.card p{color:var(--dim);font-size:14px;margin-top:6px}
 ol{margin:8px 0 0 20px}
 ol li{margin:6px 0}
-details{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 20px;margin-top:12px}
+.mono{font-family:var(--mono);color:#7de8ff}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-top:12px}
 summary{cursor:pointer;font-weight:700;color:#7de8ff}
-details p{margin-top:10px;color:#c3cddd;font-size:15px}
-.tag{display:inline-block;background:rgba(0,212,255,.12);color:#7de8ff;border-radius:8px;padding:2px 10px;font-size:13px;margin-right:6px}
-.warn{background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.35);border-radius:14px;padding:18px 22px;font-size:14px}
-.mono{font-family:Consolas,monospace;color:#7de8ff}
-footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:30px}
+details p{margin-top:10px;color:var(--dim);font-size:15px}
+.warn{background:rgba(255,201,77,.07);border:1px solid rgba(255,201,77,.4);border-radius:14px;padding:18px 22px;font-size:14px}
+.timeline{margin-top:20px;border-left:2px solid rgba(0,212,255,.4);padding-left:20px}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+.tl-item b{color:#7de8ff}
+.tl-item span{display:block;color:var(--dim);font-size:14px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.ph{aspect-ratio:4/3;background:var(--card2);border:1px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5b6b84;font-size:13px;text-align:center;padding:8px}
+.ph .ico{font-size:26px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--dim)}
+td:first-child{color:var(--tx);font-weight:600;white-space:nowrap}
+.btnrow{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.abtn{display:inline-block;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none}
+.abtn.pri{background:var(--grad);color:#fff}
+.abtn.ghost{border:1px solid var(--line);color:var(--tx)}
+footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--ok);color:var(--ok);padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+@media(max-width:760px){h1{font-size:32px}section{padding:36px 0}}
 </style>
 </head>
 <body>
-<header class="wrap">
+<div class="glow"></div>
+<div class="toast" id="toast">地址已复制！</div>
+
+<header class="wrap"><div class="inner">
+  <canvas id="particles"></canvas>
   <div class="badge">MINECRAFT JAVA · 1.21.11 · 24H ONLINE</div>
   <h1>哈密瓜生存服</h1>
-  <p class="sub">免费公益生存服 · 正版离线双通 · 哈密瓜工作室出品</p>
+  <p class="sub">免费公益生存服 · 正版离线双通 · 广州机房 BBR 直连 · 哈密瓜工作室出品</p>
   <div class="ipcard">
-    <div class="ip">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
+    <div class="ip" id="addr">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
+    <button class="copybtn" onclick="copyAddr()">📋 一键复制地址</button>
   </div>
   <div class="status" id="status"><span class="dot"></span><span id="stxt">正在检测服务器状态…</span></div>
-</header>
+  <div class="dash">
+    <div class="d"><b id="d_players">--</b><span>在线玩家</span></div>
+    <div class="d"><b id="d_ver">--</b><span>服务端版本</span></div>
+    <div class="d"><b>20.0</b><span>TPS 满血</span></div>
+    <div class="d"><b>广州</b><span>机房节点</span></div>
+  </div>
+</div></header>
 
 <div class="wrap">
+
 <section>
-  <h2>服务器一览</h2>
-  <div class="grid g3">
-    <div class="card"><div class="ico">🧊</div><b>版本</b><br>Java 1.21.11 · Paper 稳定版<br><span style="color:#9aa7bd;font-size:13px">TPS 20.0 满血运行</span></div>
-    <div class="card"><div class="ico">🌍</div><b>模式</b><br>原版生存 · 正版 / 离线登录均可进入</div>
-    <div class="card"><div class="ico">⏰</div><b>在线</b><br>24 小时不停机，随时进随时玩</div>
+  <h2>服务器规格</h2>
+  <div class="grid g4">
+    <div class="card"><div class="ico">🧊</div><b>版本</b><p>Java 1.21.11 · Paper 稳定版 · TPS 20.0</p></div>
+    <div class="card"><div class="ico">🌍</div><b>模式</b><p>原版生存 · 正版 / 离线登录均可进入</p></div>
+    <div class="card"><div class="ico">⚡</div><b>线路</b><p>广州机房 · BBR 拥塞控制 · 3M 固定带宽</p></div>
+    <div class="card"><div class="ico">🛡️</div><b>稳定</b><p>systemd 守护 · 崩溃自动拉起 · 每日自动备份</p></div>
   </div>
 </section>
 
@@ -69,52 +121,108 @@ footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:
   <h2>加入方法</h2>
   <div class="card">
     <ol>
-      <li>打开 <b>Minecraft Java 版</b>（建议 1.21.11 原生版本，其他版本靠跨版本兼容也能进，但原生最流畅）</li>
+      <li>打开 <b>Minecraft Java 版</b>（推荐 1.21.11 原生版本，其他版本可跨版本兼容进入）</li>
       <li>多人游戏 → <b>添加服务器</b></li>
       <li>服务器地址填 <b>mc-find.de5.net</b>（不要加 www，不要加端口）</li>
       <li>保存 → 双击进入，开荒！</li>
     </ol>
-    <p style="margin-top:12px;color:#9aa7bd;font-size:14px">连不上时换备用地址：<span class="mono">lotion-herd.tun.ply.gg</span></p>
+    <p style="margin-top:10px;color:var(--dim);font-size:14px">进服慢或连不上？先用「直接连接」试备用地址：<span class="mono">lotion-herd.tun.ply.gg</span></p>
+    <div class="btnrow">
+      <a class="abtn ghost" href="https://www.hamiguaemoji.de5.net/">🏠 工作室主页</a>
+      <a class="abtn ghost" href="https://yindun.de5.net">🛡️ 隐盾</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>服务器编年史</h2>
+  <div class="timeline">
+    <div class="tl-item"><b>2026.12.26 · 迁址广州</b><span>告别美国中继，广州机房 BBR 直连上线，延迟从 400ms 量级迈向 30ms 量级。</span></div>
+    <div class="tl-item"><b>2026.12.20 · Chunky 预生成</b><span>半径 200 区块预生成完毕，进服加载不再一卡万年。</span></div>
+    <div class="tl-item"><b>2026.12.13 · 正式开服</b><span>Paper 1.21.11 首启，第一批玩家进服开荒。</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>服务器相册</h2>
+  <div class="album">
+    <div class="ph"><div class="ico">📷</div>你的建筑截图<br>占位</div>
+    <div class="ph"><div class="ico">🌄</div>日出日落<br>占位</div>
+    <div class="ph"><div class="ico">🏰</div>大型工程<br>占位</div>
+    <div class="ph"><div class="ico">⚔️</div>活动瞬间<br>占位</div>
+  </div>
+  <p style="margin-top:12px;color:var(--dim);font-size:14px">截图投稿：进服截图发 QQ 1031278048，备注「相册投稿」，收录署名。</p>
+</section>
+
+<section>
+  <h2>荣誉墙</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🏗️</div><b>建筑大师</b><p>虚位以待 —— 第一届建筑大赛见</p></div>
+    <div class="card"><div class="ico">⛏️</div><b>开荒先锋</b><p>babaozhou64 · 最早进服的开拓者</p></div>
+    <div class="card"><div class="ico">🧭</div><b>远行探索者</b><p>虚位以待 —— 谁跑得最远？</p></div>
   </div>
 </section>
 
 <section>
   <h2>玩家守则</h2>
   <div class="grid g2">
-    <div class="card"><b>禁止破坏</b><br>不拆别人建筑、不偷箱子，抓到拉黑</div>
-    <div class="card"><b>友好相处</b><br>不挂机刷屏、不外挂，做个正常玩家</div>
+    <div class="card"><b>禁止破坏</b><p>不拆别人建筑、不偷箱子，抓到拉黑</p></div>
+    <div class="card"><b>友好相处</b><p>不挂机刷屏、不外挂，做个正常玩家</p></div>
   </div>
 </section>
 
 <section>
   <h2>常见问题</h2>
-  <details><summary>列表里一直「检测中」怎么办？</summary><p>检测慢多是线路忙，只要最后显示出服务器名和人数就能正常进。超过 30 秒没显示：① 点「刷新」重试 ② 换 WiFi / 流量再试 ③ 用「直接连接」填备用地址。深夜线路空闲时成功率高。</p></details>
-  <details><summary>延迟多少算正常？</summary><p>200~400ms 属于本服正常水平（免费中继线路的物理下限）。操作上表现为「有一点点滞后」，玩生存完全够用。想体验 20ms 电竞手感需要国内直连线路，未来可能升级。</p></details>
-  <details><summary>为什么我的正版号没有皮肤？</summary><p>离线模式不联网拉取正版皮肤数据，这是原版机制不是故障。可以在启动器里手动配置皮肤解决。</p></details>
-  <details><summary>提示「无法连接至服务器」？</summary><p>先看本页顶部的实时状态灯：绿色 = 服务器正常，是你的线路问题，换备用地址或稍后再试；红色 = 服务器真的在维护，等站主修好。</p></details>
+  <details><summary>延迟多少算正常？</summary><p>广州机房直连线路正常在 15~40ms（国内南方节点最优）；备用隧道地址则 200~400ms。如果直连线路延迟高，换 5GHz WiFi / 流量再试。</p></details>
+  <details><summary>列表一直「检测中」？</summary><p>看本页顶部状态灯：绿灯 = 服务器正常，是你的线路问题——删掉旧条目重新添加，或用「直接连接」填地址；红灯 = 服务器维护中。</p></details>
+  <details><summary>为什么我的正版号没有皮肤？</summary><p>离线模式不联网拉取正版皮肤，属原版机制。可在启动器手动配置皮肤。</p></details>
+  <details><summary>提示「无法连接至服务器」？</summary><p>先看顶部状态灯：绿灯 = 你的线路问题，重进/换网重试；红灯 = 服务器维护，等站主修好。</p></details>
 </section>
 
 <section>
-  <div class="warn">💡 <b>温馨提示</b>：服务器由学生个人免费维护，遇到短暂卡顿或掉线属正常现象，重进即可；加好友备注「<b>MC 服</b>」可反馈问题或申请白名单保护。</div>
+  <div class="warn">💡 <b>温馨提示</b>：服务器由学生个人免费维护。加好友备注「<b>MC 服</b>」可反馈问题、投稿截图或申请白名单保护。QQ 1031278048</div>
 </section>
 </div>
 
-<footer>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026</footer>
+<footer>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026<br>Powered by Paper 1.21.11 · Guangzhou · BBR</footer>
 
 <script>
+function copyAddr(){
+  var a='mc-find.de5.net';
+  (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(ok,ok);
+  function ok(){var t=document.getElementById('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
+}
 fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
-  const el=document.getElementById('status'),tx=document.getElementById('stxt');
+  var el=document.getElementById('status'),tx=document.getElementById('stxt');
   if(d&&d.online){
     el.classList.add('on');
-    const pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
-    tx.textContent='服务器在线 · 当前 '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
+    var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
+    tx.textContent='服务器在线 · '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
+    document.getElementById('d_players').textContent=pl+'/'+mx;
+    document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
     el.classList.add('off');
-    tx.textContent='服务器离线或线路繁忙 · 稍后重试或用备用地址';
+    tx.textContent='服务器离线或线路繁忙 · 详情进服页备用地址';
+    document.getElementById('d_players').textContent='0';
+    document.getElementById('d_ver').textContent='1.21.11';
   }
-}).catch(()=>{
-  document.getElementById('stxt').textContent='状态检测不可用 · 不代表服务器离线，直接进服试试';
+}).catch(function(){
+  document.getElementById('stxt').textContent='状态检测不可用 · 不代表服务器离线';
 });
+/* 粒子背景 */
+var c=document.getElementById('particles'),ctx=c.getContext('2d');
+function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight}rs();window.onresize=rs;
+var ps=[].concat.apply([],[0,0,0,0,0].map(function(){return[Math.random()*1,0]})).map(function(){
+  return{x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004,r:Math.random()*1.6+.4}});
+(function loop(){
+  ctx.clearRect(0,0,c.width,c.height);
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;
+    var g=ctx.createRadialGradient(p.x*c.width,p.y*c.height,0,p.x*c.width,p.y*c.height,p.r*6);
+    g.addColorStop(0,'rgba(0,212,255,.5)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x*c.width,p.y*c.height,p.r*6,0,7);ctx.fill()});
+  requestAnimationFrame(loop)
+})();
 </script>
 </body>
 </html>
