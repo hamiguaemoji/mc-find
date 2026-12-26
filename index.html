@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>哈密瓜生存服 · 24小时在线 Java 服务器</title>
+<meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器，1.21.11 Paper，24小时在线，正版离线双通。地址 mc-find.de5.net">
+<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,1.21.11,Paper,哈密瓜,mc-find">
 <style>
-:root{--bg:#0a0c12;--card:rgba(255,255,255,.07);--grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--gold:#ffc94d}
+:root{--bg:#0a0c12;--card:rgba(255,255,255,.07);--grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--gold:#ffc94d;--ok:#3ee08f}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:#e8ecf4;font-family:"MiSans","PingFang SC",sans-serif;line-height:1.7}
 .wrap{max-width:900px;margin:0 auto;padding:0 18px}
@@ -18,6 +20,11 @@ h1{font-size:44px;margin:18px 0 8px;background:var(--grad);-webkit-background-cl
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .ip{font-family:Consolas,monospace;font-size:26px;color:#7de8ff;font-weight:700}
 .ip small{font-size:13px;color:#9aa7bd;font-weight:400;display:block;margin-top:4px}
+.status{margin:16px auto 0;max-width:560px;font-size:14px;color:#9aa7bd}
+.status .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#888;vertical-align:middle}
+.status.on .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 1.5s infinite}
+.status.off .dot{background:#ff6b6b}
+@keyframes pulse{50%{opacity:.5}}
 section{padding:44px 0}
 h2{font-size:26px;margin-bottom:6px}
 h2::after{content:"";display:block;width:44px;height:3px;background:var(--grad);border-radius:2px;margin-top:8px}
@@ -28,8 +35,12 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--grad);
 .card .ico{font-size:26px}
 ol{margin:8px 0 0 20px}
 ol li{margin:6px 0}
+details{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:#7de8ff}
+details p{margin-top:10px;color:#c3cddd;font-size:15px}
 .tag{display:inline-block;background:rgba(0,212,255,.12);color:#7de8ff;border-radius:8px;padding:2px 10px;font-size:13px;margin-right:6px}
 .warn{background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.35);border-radius:14px;padding:18px 22px;font-size:14px}
+.mono{font-family:Consolas,monospace;color:#7de8ff}
 footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:30px}
 </style>
 </head>
@@ -41,13 +52,14 @@ footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:
   <div class="ipcard">
     <div class="ip">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
   </div>
+  <div class="status" id="status"><span class="dot"></span><span id="stxt">正在检测服务器状态…</span></div>
 </header>
 
 <div class="wrap">
 <section>
   <h2>服务器一览</h2>
   <div class="grid g3">
-    <div class="card"><div class="ico">🧊</div><b>版本</b><br>Java 1.21.11 · Paper 稳定版</div>
+    <div class="card"><div class="ico">🧊</div><b>版本</b><br>Java 1.21.11 · Paper 稳定版<br><span style="color:#9aa7bd;font-size:13px">TPS 20.0 满血运行</span></div>
     <div class="card"><div class="ico">🌍</div><b>模式</b><br>原版生存 · 正版 / 离线登录均可进入</div>
     <div class="card"><div class="ico">⏰</div><b>在线</b><br>24 小时不停机，随时进随时玩</div>
   </div>
@@ -57,11 +69,12 @@ footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:
   <h2>加入方法</h2>
   <div class="card">
     <ol>
-      <li>打开 <b>Minecraft Java 版</b>（版本 1.21.11）</li>
+      <li>打开 <b>Minecraft Java 版</b>（建议 1.21.11 原生版本，其他版本靠跨版本兼容也能进，但原生最流畅）</li>
       <li>多人游戏 → <b>添加服务器</b></li>
-      <li>服务器地址填 <b>mc-find.de5.net</b></li>
+      <li>服务器地址填 <b>mc-find.de5.net</b>（不要加 www，不要加端口）</li>
       <li>保存 → 双击进入，开荒！</li>
     </ol>
+    <p style="margin-top:12px;color:#9aa7bd;font-size:14px">连不上时换备用地址：<span class="mono">lotion-herd.tun.ply.gg</span></p>
   </div>
 </section>
 
@@ -74,10 +87,34 @@ footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:
 </section>
 
 <section>
+  <h2>常见问题</h2>
+  <details><summary>列表里一直「检测中」怎么办？</summary><p>检测慢多是线路忙，只要最后显示出服务器名和人数就能正常进。超过 30 秒没显示：① 点「刷新」重试 ② 换 WiFi / 流量再试 ③ 用「直接连接」填备用地址。深夜线路空闲时成功率高。</p></details>
+  <details><summary>延迟多少算正常？</summary><p>200~400ms 属于本服正常水平（免费中继线路的物理下限）。操作上表现为「有一点点滞后」，玩生存完全够用。想体验 20ms 电竞手感需要国内直连线路，未来可能升级。</p></details>
+  <details><summary>为什么我的正版号没有皮肤？</summary><p>离线模式不联网拉取正版皮肤数据，这是原版机制不是故障。可以在启动器里手动配置皮肤解决。</p></details>
+  <details><summary>提示「无法连接至服务器」？</summary><p>先看本页顶部的实时状态灯：绿色 = 服务器正常，是你的线路问题，换备用地址或稍后再试；红色 = 服务器真的在维护，等站主修好。</p></details>
+</section>
+
+<section>
   <div class="warn">💡 <b>温馨提示</b>：服务器由学生个人免费维护，遇到短暂卡顿或掉线属正常现象，重进即可；加好友备注「<b>MC 服</b>」可反馈问题或申请白名单保护。</div>
 </section>
 </div>
 
 <footer>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026</footer>
+
+<script>
+fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
+  const el=document.getElementById('status'),tx=document.getElementById('stxt');
+  if(d&&d.online){
+    el.classList.add('on');
+    const pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
+    tx.textContent='服务器在线 · 当前 '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
+  }else{
+    el.classList.add('off');
+    tx.textContent='服务器离线或线路繁忙 · 稍后重试或用备用地址';
+  }
+}).catch(()=>{
+  document.getElementById('stxt').textContent='状态检测不可用 · 不代表服务器离线，直接进服试试';
+});
+</script>
 </body>
 </html>
