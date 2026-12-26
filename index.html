@@ -80,7 +80,16 @@ td:first-child{color:var(--tx);font-weight:600;white-space:nowrap}
 footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
 .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--ok);color:var(--ok);padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
 .toast.on{opacity:1}
-@media(max-width:760px){h1{font-size:32px}section{padding:36px 0}}
+@media(max-width:760px){h1{font-size:30px}section{padding:34px 0}.sub{font-size:14px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash .d{min-width:0;padding:12px 14px}
+.dash .d b{font-size:19px}.ip{font-size:19px}.ipcard{padding:16px 14px;margin-top:20px}
+.copybtn{width:100%}.badge{font-size:11px;padding:5px 12px}h2{font-size:23px}}
+@media(min-width:760px) and (max-width:1399px){h1{font-size:38px}}
+@media(min-width:1400px){.wrap{max-width:1280px;padding:0 40px}h1{font-size:56px}.sub{font-size:17px}
+section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-width:130px;padding:16px 24px}
+.dash .d b{font-size:26px}.ip{font-size:28px}.ipcard{padding:24px 28px;max-width:640px}
+.grid{gap:18px}.status{max-width:640px;font-size:15px}.copybtn{font-size:15px;padding:13px 30px}}
+
 </style>
 </head>
 <body>
