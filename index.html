@@ -202,7 +202,7 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
     document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
     el.classList.add('off');
-    tx.textContent='服务器离线或线路繁忙 · 详情进服页备用地址';
+    tx.textContent='服务器离线或线路繁忙 · 请稍后再试';
     document.getElementById('d_players').textContent='0';
     document.getElementById('d_ver').textContent='1.21.11';
   }
