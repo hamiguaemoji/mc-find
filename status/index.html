@@ -129,10 +129,9 @@ canvas{width:100%;height:170px;display:block}
     <a href="#trend">在线趋势</a>
     <a href="#feed">实时动态</a>
     <a href="#events">近期事件</a>
-    <a href="/">官网首页</a>
     </nav>
   <span class="topbar-sp"></span>
-  <button class="topbar-copy" onclick="copyAddr()">📋 复制地址</button>
+  <a class="topbar-copy" href="/">🏠 官网首页</a>
   <button class="topbar-menu" id="menu-btn" aria-label="打开目录">☰</button>
 </div>
 <div class="drawer-mask" id="drawer-mask"></div>
@@ -152,17 +151,7 @@ canvas{width:100%;height:170px;display:block}
   document.getElementById('drawer-close').onclick=close;m.onclick=close;
   d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
 })();
-function copyAddr(){
-  var a='mc-find.de5.net';
-  (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(ok).catch(function(){
-    var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();
-    try{document.execCommand('copy');ok()}catch(e){}
-    document.body.removeChild(t);
-  });
-  function ok(){var t=document.getElementById('toast2');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
-}
-</script><div id="toast2" style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f1620;border:1px solid #3b82f6;color:#e8ecf4;font-size:13.5px;padding:9px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none">地址已复制：mc-find.de5.net</div>
-<main class="wrap">
+</script><main class="wrap">
   <div class="banner">
     <h1 id="big" class="ok">所有系统运行正常</h1>
     <p id="sline">数据刷新中…</p>
