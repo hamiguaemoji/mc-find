@@ -279,7 +279,7 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
   if(d&&d.online){
     el.classList.add('on');
     var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
-    tx.textContent='服务器在线 · '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
+    tx.textContent='服务器在线';
     
     document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
