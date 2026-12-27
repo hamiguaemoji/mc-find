@@ -14,9 +14,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mc-find.de5.net/">
 <style>
-:root{--bg:#0a0c12;--card:#151c26;--card2:#1a2331;--line:#2b3644;
-      --tx:#e8ecf4;--dim:#a9b6c6;--cy:#00d4ff;--pu:#7b2ff7;--ok:#3ee08f;--gold:#ffc94d;
-      --grad:linear-gradient(135deg,#7b2ff7,#00d4ff);--mono:Consolas,"JetBrains Mono",monospace}
+:root{--bg:#0b0f15;--card:#0f1620;--card2:#1b222d;--line:#243040;
+      --tx:#e8ecf4;--dim:#a9b6c6;--cy:#3b82f6;--pu:#1d4ed8;--ok:#3ee08f;--gold:#ffc94d;
+      --grad:linear-gradient(135deg,#3b82f6,#1d4ed8);--mono:Consolas,"JetBrains Mono",monospace}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.75}
@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",san
 .glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
       background:radial-gradient(ellipse at 12% 0%,rgba(123,47,247,.2),transparent 50%),
                  radial-gradient(ellipse at 88% 8%,rgba(0,212,255,.14),transparent 50%)}
-.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.45);border-radius:99px;font-size:13px;color:#7de8ff;letter-spacing:2px}
+.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.45);border-radius:99px;font-size:13px;color:#7fb3ff;letter-spacing:2px}
 h1{font-size:44px;margin:18px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
 .sub{color:var(--dim);font-size:16px}
 header{padding:64px 0 36px;text-align:center;position:relative;overflow:hidden}
@@ -33,7 +33,7 @@ header .inner{position:relative}
 .ipcard{margin:26px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
 .ipcard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(0,212,255,.09) 50%,transparent 70%);animation:sheen 4s infinite}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.ip{font-family:var(--mono);font-size:25px;color:#7de8ff;font-weight:700}
+.ip{font-family:var(--mono);font-size:25px;color:#7fb3ff;font-weight:700}
 .ip small{font-size:13px;color:var(--dim);font-weight:400;display:block;margin-top:4px}
 .copybtn{margin-top:14px;display:inline-block;background:var(--grad);color:#fff;border:none;font-size:14px;font-weight:700;padding:11px 26px;border-radius:12px;cursor:pointer;font-family:inherit}
 .copybtn:active{opacity:.8}
@@ -44,7 +44,7 @@ header .inner{position:relative}
 @keyframes pulse{50%{opacity:.5}}
 .dash{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
 .dash .d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;min-width:110px}
-.dash .d b{display:block;font-size:22px;color:#7de8ff;font-family:var(--mono)}
+.dash .d b{display:block;font-size:22px;color:#7fb3ff;font-family:var(--mono)}
 .dash .d span{font-size:12px;color:var(--dim)}
 section{padding:46px 0}
 h2{font-size:27px;margin-bottom:6px}
@@ -52,20 +52,20 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--grad);
 .grid{display:grid;gap:14px;margin-top:22px}
 @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.card b{color:#7de8ff}
+.card b{color:#7fb3ff}
 .card .ico{font-size:26px}
 .card p{color:var(--dim);font-size:14px;margin-top:6px}
 ol{margin:8px 0 0 20px}
 ol li{margin:6px 0}
-.mono{font-family:var(--mono);color:#7de8ff}
+.mono{font-family:var(--mono);color:#7fb3ff}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-top:12px}
-summary{cursor:pointer;font-weight:700;color:#7de8ff}
+summary{cursor:pointer;font-weight:700;color:#7fb3ff}
 details p{margin-top:10px;color:var(--dim);font-size:15px}
 .warn{background:rgba(255,201,77,.07);border:1px solid rgba(255,201,77,.4);border-radius:14px;padding:18px 22px;font-size:14px}
 .timeline{margin-top:20px;border-left:2px solid rgba(0,212,255,.4);padding-left:20px}
 .tl-item{position:relative;margin-bottom:18px}
 .tl-item::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
-.tl-item b{color:#7de8ff}
+.tl-item b{color:#7fb3ff}
 .tl-item span{display:block;color:var(--dim);font-size:14px}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
 .ph{aspect-ratio:4/3;background:var(--card2);border:1px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5b6b84;font-size:13px;text-align:center;padding:8px}
@@ -93,7 +93,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 
 /* 顶栏(隐盾同款) */
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-        gap:10px;padding:10px 0;background:rgba(10,12,18,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+        gap:10px;padding:10px 0;background:rgba(11,15,21,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .menu-btn{background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:13.5px;
           padding:8px 12px;border-radius:10px;font-family:inherit}
 .topbar-title{font-size:13.5px;color:var(--dim);flex:1;text-align:center}
