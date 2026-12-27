@@ -76,6 +76,8 @@ canvas{width:100%;height:170px;display:block}
 .notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:14px}
 .notice .d{font-family:var(--mono);color:#7fb3ff;font-size:12.5px}
 .notice .t{color:var(--dim);margin-top:2px}
+.impact{display:inline-block;background:rgba(255,107,107,.16);color:#ff8f8f;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.notice.impact-row{border-left-color:var(--bad)}
 /* 3C3U 风新增 */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
@@ -176,10 +178,10 @@ canvas{width:100%;height:170px;display:block}
     <div class="notice"><div class="d">12-27 15:24 → 15:27 · 耗时 3 分钟</div><div class="t">官网内容大改版——原因：补充服务器介绍类内容。改动：新增「这个服」自介段、最新动态时间线、实时在线人数。</div></div>
     <div class="notice"><div class="d">12-27 14:38 · 耗时 —</div><div class="t">指令手册核验——原因：部分指令未经实证。改动：对照 EssentialsX 插件 605 条真实命令，删除 8 条不可用指令，保留 11 条全实证。</div></div>
     <div class="notice"><div class="d">12-27 12:44 · 耗时 —</div><div class="t">状态页整页重写——原因：旧版统计卡渲染错乱（内容溢出到页面尾部）。改动：按专业 statuspage 模板重构，修复时间戳与数据路径两处 bug。</div></div>
-    <div class="notice"><div class="d">12-27 12:21 · 停机 25 秒</div><div class="t">AuthMe 登录系统上线（12:21:10 启用）+ McStat 统计接入（12:21:39 连接成功）——原因：账号安全与数据统计。改动：新增 /register /login，未登录冻结移动，宽限 5 分钟。</div></div>
+    <div class="notice impact-row"><div class="d">12-27 12:21 · 停机 25 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">AuthMe 登录系统上线（12:21:10 启用）+ McStat 统计接入（12:21:39 连接成功）——原因：账号安全与数据统计。改动：新增 /register /login，未登录冻结移动，宽限 5 分钟。</div></div>
     <div class="notice"><div class="d">12-26 22:54 · 耗时 —</div><div class="t">EssentialsX 装机——原因：基础玩家指令需求。改动：私聊/传送/设家/屏蔽等指令解禁（装机 22:54 完成，未单独停机，随下次重启生效）。</div></div>
     <div class="notice"><div class="d">12-26 22:28 → 22:44 · 耗时 16 分钟</div><div class="t">状态页与指令手册上线——原因：玩家需要查状态与指令。改动：新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架。</div></div>
-    <div class="notice"><div class="d">12-26 22:03:21 → 22:04:14 · 耗时 53 秒</div><div class="t">内存过载自动重启（OOM）——原因：kernel oom-killer 杀掉 java 进程（日志实锤）。改动：systemd 守护 10 秒内自动拉起，开机 43 秒完成，数据无损失。【已解决】</div></div>
+    <div class="notice impact-row"><div class="d">12-26 22:03:21 → 22:04:14 · 耗时 53 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">内存过载自动重启（OOM）——原因：kernel oom-killer 杀掉 java 进程（日志实锤）。改动：systemd 守护 10 秒内自动拉起，开机 43 秒完成，数据无损失。【已解决】</div></div>
   </div>
 
   <div class="kpis" id="stat">
