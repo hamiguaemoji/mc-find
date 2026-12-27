@@ -160,6 +160,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
     <div class="ip" id="addr">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
   </div>
   <div class="status" id="status"><span class="dot"></span><span id="stxt">正在检测服务器状态…</span></div>
+  <div id="meme" style="display:none;margin-top:10px;font-size:15px;font-weight:600;color:#ffc94d"></div>
   <div class="dash">
     <div class="d"><b id="d_ver">--</b><span>服务端版本</span></div>
     <div class="d"><b>20.0</b><span>TPS 满血</span></div>
@@ -284,6 +285,8 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
     el.classList.add('on');
     var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
     tx.textContent='服务器在线';
+    var meme=document.getElementById('meme');
+    if(meme){meme.style.display='block';meme.textContent=(pl==0?'❓ 没有一个人玩吗？——正是入服的好时机':'🎉 '+pl+' 人正在游玩');}
     
     document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
