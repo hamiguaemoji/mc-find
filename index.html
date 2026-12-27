@@ -159,6 +159,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
   <div class="ipcard">
     <div class="ip" id="addr">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
     <button class="copybtn" onclick="copyAddr()">📋 一键复制地址</button>
+    <div class="liveplay" id="liveplay" style="margin-top:10px;font-size:14px;color:#4ade80;font-weight:600;display:none">🎮 正在游玩</div>
   </div>
   <div class="status" id="status"><span class="dot"></span><span id="stxt">正在检测服务器状态…</span></div>
   <div class="dash">
@@ -170,6 +171,23 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 </div></header>
 
 <div class="wrap">
+
+<section>
+  <h2>这个服</h2>
+  <div class="card">
+    <p style="font-size:16px;line-height:1.9;margin:0">哈密瓜SMP 是一个<b>免费公益</b>的 Minecraft Java 生存服务器——没有付费 VIP，没有特权商店，世界<b>永不回档</b>，每天凌晨自动备份存档。广州机房 BBR 直连，国内延迟 30ms 级；正版离线双通，装好客户端就能进。服务器由哈密瓜工作室 24 小时托管运行，崩溃自动拉起，只求一件事：你想玩的时候，它在线。</p>
+  </div>
+</section>
+
+<section>
+  <h2>最新动态</h2>
+  <div class="timeline">
+    <div class="tl-item"><b>12-27 15:30 · 官网大改版</b><span>顶栏全站统一、状态页照专业模板重做、30 天在线统计上线。</span></div>
+    <div class="tl-item"><b>12-27 12:21 · 统计系统接入</b><span>McStat 上线，30 天在线率 / 玩家数据开始积累，状态页新增统计卡。</span></div>
+    <div class="tl-item"><b>12-27 12:21 · 登录系统上线</b><span>进服需 /register 注册密码，未登录不能动，密码 5 分钟输入时限。</span></div>
+    <div class="tl-item"><b>12-26 22:54 · 基础插件就位</b><span>EssentialsX 装机：私聊 / 传送 / 设家 / 屏蔽，153+ 指令解禁。</span></div>
+  </div>
+</section>
 
 <section>
   <h2>服务器规格</h2>
@@ -265,12 +283,12 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
     el.classList.add('on');
     var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
     tx.textContent='服务器在线 · '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
-    document.getElementById('d_players').textContent=pl+'/'+mx;
+    document.getElementById('d_players').textContent=pl+'/'+mx;var lp=document.getElementById('liveplay');if(lp){lp.style.display='block';lp.textContent='🎮 '+pl+' 人正在游玩';}
     document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
     el.classList.add('off');
     tx.textContent='服务器离线或线路繁忙 · 请稍后再试';
-    document.getElementById('d_players').textContent='0';
+    document.getElementById('d_players').textContent='0';var lp=document.getElementById('liveplay');if(lp){lp.style.display='block';lp.textContent='💤 当前无人在线';}
     document.getElementById('d_ver').textContent='1.21.11';
   }
 }).catch(function(){
