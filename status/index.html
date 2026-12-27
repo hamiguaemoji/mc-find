@@ -174,3 +174,25 @@ setInterval(poll,60000);poll();
 </script>
 </body>
 </html>
+<section>
+  <h2>📈 30 天运行统计 · 数据源 MCStat.org（每小时同步）</h2>
+  <div class="cards">
+    <div class="card"><div class="num" id="ms_up">--%</div><div class="lbl">30 天在线率</div></div>
+    <div class="card"><div class="num" id="ms_tps">--</div><div class="lbl">最新 TPS</div></div>
+    <div class="card"><div class="num" id="ms_avg">--</div><div class="lbl">24h 平均在线</div></div>
+    <div class="card"><div class="num" id="ms_peak">--</div><div class="lbl">24h 峰值</div></div>
+  </div>
+  <p style="font-size:12px;color:#8892b0;margin-top:8px">账本自 2026-12-27 开记，在线率随时间自动积累 · 插件已验证（pluginVerified）</p>
+</section>
+<script>
+fetch('mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  if(!d||!d.periodStats)return;
+  var p30=d.periodStats['30d']||{},p24=d.periodStats['24h']||{},ls=d.latestStats||{};
+  document.getElementById('ms_up').textContent=(p30.uptimePct!=null&&p30.uptimePct>0?p30.uptimePct:d.uptime)+'%';
+  document.getElementById('ms_tps').textContent=ls.tps!=null?ls.tps:'--';
+  document.getElementById('ms_avg').textContent=(p24.avgPlayers!=null?p24.avgPlayers:'--')+' 人';
+  document.getElementById('ms_peak').textContent=(p24.peakPlayers!=null?p24.peakPlayers:'--')+' 人';
+}).catch(()=>{});
+</script>
+
+
