@@ -151,7 +151,7 @@ canvas{width:100%;height:170px;display:block}
 
   <!-- 组件组 1 -->
   <div class="group">
-    <div class="group-title">Minecraft <small>· 2 个组件</small></div>
+    <div class="group-title">Minecraft <small>· 1 个组件</small></div>
 
     <div class="comp">
       <div class="comp-head">
@@ -163,36 +163,6 @@ canvas{width:100%;height:170px;display:block}
       <div class="strip-cap"><span>48 小时前</span><span>现在</span></div>
     </div>
 
-    <div class="comp">
-      <div class="comp-head">
-        <span class="comp-name">登录系统（密码验证）</span>
-        <span class="comp-status" id="st_auth">运行正常</span>
-      </div>
-      <div class="comp-uptime">AuthMe 已接入 · 未登录冻结移动 · 宽限 5 分钟</div>
-    </div>
-  </div>
-
-  <!-- 组件组 2 -->
-  <div class="group">
-    <div class="group-title">基础设施 <small>· 2 个组件</small></div>
-
-    <div class="comp">
-      <div class="comp-head">
-        <span class="comp-name">状态探针</span>
-        <span class="comp-status" id="st_probe">检测中…</span>
-      </div>
-      <div class="comp-uptime">60 秒采样 · GitHub Actions 5 分钟同步 · <b id="up_probe">--</b></div>
-      <div class="strip" id="strip_probe"></div>
-      <div class="strip-cap"><span>48 小时前</span><span>现在</span></div>
-    </div>
-
-    <div class="comp">
-      <div class="comp-head">
-        <span class="comp-name">官网（本站）</span>
-        <span class="comp-status">运行正常</span>
-      </div>
-      <div class="comp-uptime">GitHub Pages 全球 CDN · 30 天在线率 <b id="up_site">--</b></div>
-    </div>
   </div>
 
   <div class="kpis" id="stat">
@@ -279,7 +249,7 @@ function poll(){
       document.getElementById('m_pl').textContent='~ '+d.players.online+' 玩家';
       if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'1.21.11')+'</span>';
       var probe=document.getElementById('st_probe');probe.textContent=ok?'运行正常':'数据源降级';
-      document.getElementById('up_probe').textContent='实时';
+      
       var big=document.getElementById('big'),sl=document.getElementById('sline');
       if(ok){big.className='ok';big.textContent='所有系统运行正常';sl.textContent='服务器在线 · 广州机房 BBR 直连 · 一切正常'}
       else{big.className='bad';big.textContent='部分系统中断';sl.textContent='主服务器不可达 · 维护中或线路异常 · 进度看群公告'}
@@ -303,7 +273,7 @@ function poll(){
 }
 setInterval(poll,60000);poll();
 /* 历史真数据 → 两条格子条 */
-fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildStrip('strip_main');buildStrip('strip_probe');
+fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildStrip('strip_main');
   var good=0,tot=0;HIST.forEach(x=>{tot++;if(x.on!==false&&x.o!==false)good++});
   if(tot){document.getElementById('up_main').textContent=(good/tot*100).toFixed(1)+'%（48h）';
   document.getElementById('up_probe').textContent=(good/tot*100).toFixed(1)+'%（48h）';}
@@ -332,11 +302,13 @@ function fillKpis(){
   }).catch(()=>{});
 }
 /* 24h 在线趋势图 */
+var TREND=[];
 function drawTrend(){
   var cv=document.getElementById('trendcv');if(!cv||!HIST.length)return;
   var ctx=cv.getContext('2d');
   var day=HIST.filter(x=>x.t>Date.now()/1000-86400);
   if(!day.length)return;
+  TREND=day;
   var W=cv.width,Hh=cv.height,max=Math.max(1,Math.max.apply(null,day.map(x=>x.p||0)));
   ctx.clearRect(0,0,W,Hh);
   ctx.strokeStyle='#243040';ctx.lineWidth=1;
@@ -386,6 +358,19 @@ document.querySelectorAll('.topnav a[href^="#"]').forEach(a=>{
     if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}
   });
 });
+/* 趋势图悬停:显示时刻+在线人数 */
+document.getElementById('trendcv').addEventListener('mousemove',function(ev){
+  if(!TREND.length)return;
+  var r=this.getBoundingClientRect();
+  var fx=(ev.clientX-r.left-36)/(r.width-44);
+  if(fx<0||fx>1){document.getElementById('trendtip').style.display='none';return;}
+  var i=Math.round(fx*(TREND.length-1)),p=TREND[i];
+  var d=new Date(p.t*1000);
+  var tip=d.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+(p.p||0)+' 人在线'+(p.on===false?' · 离线':'');
+  var tip=document.getElementById('trendtip');tip.textContent=tip;
+  tip.style.display='block';tip.style.left=(ev.clientX+12)+'px';tip.style.top=(ev.clientY-30)+'px';
+});
+document.getElementById('trendcv').addEventListener('mouseleave',function(){document.getElementById('trendtip').style.display='none'});
 window.addEventListener('load',()=>{fillKpis();drawTrend();});
 </script>
 </body>
