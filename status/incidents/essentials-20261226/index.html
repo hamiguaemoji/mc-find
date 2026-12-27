@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哈密瓜SMP · 事件历史档案</title>
+<meta name="description" content="哈密瓜SMP 服务状态页：主服务器、探针、官网各组件实时状态与历史在线率">
+<link rel="canonical" href="https://mc-find.de5.net/status/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0f15;--card:#0f1620;--card2:#1b222d;--line:#243040;--tx:#e8ecf4;--dim:#a9b6c6;
+      --ok:#3ee08f;--bad:#ff6b6b;--warn:#ffc94d;--blue:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8);
+      --mono:Consolas,"JetBrains Mono",monospace}
+body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.7;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 40px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+      background:radial-gradient(700px 340px at 50% -60px,rgba(59,130,246,.16),transparent)}
+/* 顶栏 */
+/* 顶栏(隐盾式:logo+名称+导航+主按钮) */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+        padding:10px 20px;background:rgba(11,15,21,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tx);flex:0 0 auto}
+.brand img{width:26px;height:26px;border-radius:10px}
+.bsep{color:#5b6b84;font-weight:400;margin:0 2px}.brand b{font-size:15px;font-weight:700;letter-spacing:.5px}
+.topnav{display:flex;gap:4px;margin-left:8px}
+.topnav a{color:var(--dim);text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.topnav a.cur{color:var(--tx);background:rgba(59,130,246,.22)}
+.topbar-sp{flex:1}
+.topbar-copy{font-size:13.5px;color:#fff;background:var(--ac,#3b82f6);padding:8px 16px;border-radius:999px;font-weight:600;flex:0 0 auto;border:none;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+.topbar-menu{display:none;background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:15px;padding:7px 11px;border-radius:999px;font-family:inherit;cursor:pointer}
+@media(max-width:900px){.topnav{display:none}.topbar-menu{display:block}}
+@media(max-width:600px){.bsep{color:#5b6b84;font-weight:400;margin:0 2px}.brand b{font-size:14px}.topbar{padding:10px 14px}.topbar-copy{padding:7px 12px;font-size:12.5px}}
+.drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:30}
+.drawer-mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:236px;background:#0f1620;border-right:1px solid var(--line);
+        transform:translateX(-100%);transition:transform .24s ease;z-index:31;padding:16px 12px;overflow-y:auto}
+.drawer.on{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px;font-size:15px;font-weight:700;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer-close{background:none;border:none;color:var(--dim);font-size:22px;line-height:1;font-family:inherit;cursor:pointer}
+.drawer a{display:block;color:var(--tx);text-decoration:none;font-size:14px;padding:11px 8px;border-radius:9px}
+.drawer a:active{background:rgba(255,255,255,.06)}
+.dicon{width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-4px}
+/* 横幅 */
+.banner{text-align:center;padding:34px 16px 26px}
+.banner h1{font-size:26px;font-weight:800}
+.banner h1.ok{color:var(--ok)}
+.banner h1.bad{color:var(--bad)}
+.banner p{color:var(--dim);font-size:14px;margin-top:6px}
+.banner small{display:block;color:#5b6b84;font-size:12px;margin-top:8px}
+canvas{width:100%;height:170px;display:block}
+/* 组件行（statuspage 同款） */
+.group{margin-top:14px}
+.group-title{display:flex;align-items:baseline;gap:10px;padding:14px 4px 6px;font-size:16px;font-weight:700}
+.group-title small{color:#5b6b84;font-size:12px;font-weight:400}
+.comp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;overflow:hidden}
+.comp-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.comp-name{font-size:15.5px;font-weight:600}
+.comp-status{font-size:13.5px;color:var(--ok);font-weight:600;white-space:nowrap}
+.comp-status.bad{color:var(--bad)}
+.comp-uptime{font-size:12.5px;color:var(--dim);margin-top:2px}
+.comp-uptime b{color:var(--tx);font-family:var(--mono)}
+/* 90 格历史条（DeepSeek 同款） */
+.strip{display:flex;gap:2px;margin-top:12px;min-width:0}
+.strip i{flex:1 1 0;height:30px;border-radius:3px;background:#1c2735;position:relative;cursor:pointer;min-width:0}
+.strip i.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.strip i.off{background:linear-gradient(180deg,#ff6b6b,#b91c1c)}
+.strip i:hover::after{content:attr(data-t);position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;white-space:nowrap;z-index:9}
+.strip-cap{display:flex;justify-content:space-between;color:#5b6b84;font-size:11px;margin-top:6px}
+/* 系统指标 */
+.metrics{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:26px;text-align:center}
+.metrics h3{font-size:13px;color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.metrics .big{font-size:30px;font-weight:800;color:var(--blue);font-family:var(--mono)}
+.metrics .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
+/* 公告 */
+.notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:14px}
+.notice .d{font-family:var(--mono);color:#7fb3ff;font-size:12.5px}
+.notice .t{color:var(--dim);margin-top:2px}
+.morebox{display:block;text-align:center;margin-top:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#7fb3ff;font-size:13.5px;text-decoration:none}
+.morebox:hover{border-color:#3b82f6;background:rgba(59,130,246,.06)}
+.impact{display:inline-block;background:rgba(255,107,107,.16);color:#ff8f8f;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.notice.impact-row{border-left-color:var(--bad)}
+.notice.click{cursor:pointer;transition:border-color .15s,background .15s}
+.notice.click:hover{border-color:#3b82f6;background:rgba(59,130,246,.05)}
+.notice .chev{float:right;color:#5b6b84;font-size:12px;transition:transform .2s}
+.notice.open .chev{transform:rotate(90deg)}
+.detail{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.notice.open .detail{display:block}
+.dl-title{font-size:12px;color:#7fb3ff;letter-spacing:2px;margin-bottom:8px}
+.tl{border-left:2px solid var(--line);margin-left:4px;padding-left:14px}
+.tl-item2{position:relative;padding:3px 0 9px;font-size:13px;color:var(--dim)}
+.tl-item2::before{content:'';position:absolute;left:-19px;top:9px;width:8px;height:8px;border-radius:50%;background:#5b6b84}
+.tl-item2.first::before{background:var(--bad)}
+.tl-item2.last::before{background:var(--ok)}
+.tl-item2 b{color:var(--tx);font-family:var(--mono);font-size:12.5px;margin-right:8px}
+.meta{font-size:12.5px;color:var(--dim);margin-top:6px}
+.meta b{color:var(--tx)}
+/* 3C3U 风新增 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:800;color:var(--blue);font-family:var(--mono)}
+.kpi span{font-size:12px;color:var(--dim)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:18px}}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;overflow:hidden;min-width:0}
+.chart-card h4{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:8px}
+.chart-card h4 b{color:var(--tx)}
+.feed{margin-top:10px}
+.feed-row{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-top:8px;font-size:13.5px;align-items:baseline}
+.feed-row .t{font-family:var(--mono);color:#5b6b84;font-size:12px;flex:0 0 60px}
+.feed-row .tag{flex:0 0 auto;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600}
+.tag-chat{background:rgba(59,130,246,.18);color:#7fb3ff}
+.tag-death{background:rgba(255,107,107,.16);color:#ff8f8f}
+.tag-adv{background:rgba(62,224,143,.16);color:#5fe6a4}
+.tag-join{background:rgba(255,201,77,.16);color:#ffd66e}
+.tag-leave{background:rgba(169,182,198,.14);color:var(--dim)}
+.feed-row .who{color:var(--tx);font-weight:600}
+.feed-row .txt{color:var(--dim);word-break:break-all}
+.foot{text-align:center;padding:30px 0 6px;color:#5b6b84;font-size:12px}
+.foot a{color:#7fb3ff;text-decoration:none}
+@media(max-width:600px){.comp{padding:14px 12px}.banner h1{font-size:21px}.strip{gap:1px}.strip i{height:24px}.comp-name{font-size:13.5px}.comp-uptime{font-size:12px}.comp-status{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="topbar">
+  <a class="brand" href="https://www.hamiguaemoji.de5.net/"><img src="/favicon.png" alt="哈密瓜工作室"><b>哈密瓜工作室</b></a><span class="bsep">·</span><a class="brand" href="/"><b>哈密瓜SMP</b></a>
+  <nav class="topnav">
+    <a href="/status/" class="cur">状态总览</a>
+    <a href="#trend">在线趋势</a>
+    <a href="#feed">实时动态</a>
+    <a href="/status/events/" class="cur">事件档案</a>
+    <a href="/">官网首页</a>
+    </nav>
+  <span class="topbar-sp"></span>
+  <button class="topbar-copy" onclick="copyAddr()">📋 复制地址</button>
+  <button class="topbar-menu" id="menu-btn" aria-label="打开目录">☰</button>
+</div>
+<div class="drawer-mask" id="drawer-mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><span>哈密瓜SMP</span><button class="drawer-close" id="drawer-close" aria-label="关闭">×</button></div>
+  <a href="/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;官网首页</a>
+  <a href="/status/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;服务状态</a>
+  <a href="/cmds/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;指令手册</a>
+  <a target="_blank" rel="noopener" href="https://www.hamiguaemoji.de5.net/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;工作室主页</a>
+  <a target="_blank" rel="noopener" href="https://yindun.de5.net" data-close><img class="dicon" src="https://yindun.de5.net/icon.png" alt="" onerror="this.outerHTML='🛡️'">&nbsp;&nbsp;隐盾</a>
+  </aside>
+<script>
+(function(){
+  var d=document.getElementById('drawer'),m=document.getElementById('drawer-mask');
+  function close(){d.classList.remove('on');m.classList.remove('on')}
+  document.getElementById('menu-btn').onclick=function(){d.classList.add('on');m.classList.add('on')};
+  document.getElementById('drawer-close').onclick=close;m.onclick=close;
+  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+})();
+function copyAddr(){
+  var a='mc-find.de5.net';
+  (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(ok).catch(function(){
+    var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');ok()}catch(e){}
+    document.body.removeChild(t);
+  });
+  function ok(){var t=document.getElementById('toast2');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+}
+</script>
+<main class="wrap">
+  <div class="banner" style="text-align:left;padding:26px 4px 10px">
+    <p style="margin:0 0 6px"><a href="/status/events/" style="color:#7fb3ff;text-decoration:none">← 返回事件历史</a></p>
+    <h1 style="font-size:24px;font-weight:800">EssentialsX 基础插件装机</h1>
+    <p style="margin-top:8px"><span class="badge-ok">已恢复</span></p>
+    <p style="color:var(--dim);font-size:14px">2026年12月26日 22:54 完成</p>
+  </div>
+  <div class="comp" style="margin-top:10px">
+    <div class="dl-title">受影响组件</div>
+    <div class="comprow"><span class="cdot ok"></span>主服务器 <span style="color:var(--dim)">· 无影响（未单独停机）</span></div>
+  </div>
+  <div class="comp" style="margin-top:14px">
+    <div class="dl-title">更新记录</div>
+    <div class="upd">
+      <div class="upd-head"><span class="dot2 ok"></span><b>已恢复</b><span class="upd-t">2026年12月26日 22:54</span></div>
+      <p>EssentialsX 装机完成：私聊/传送/设家/屏蔽指令解禁（随下次重启生效）</p>
+      <div class="compstat">指令系统 · 就绪</div>
+    </div>
+    <p style="font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:4px">装机不打扰在线玩家，无停机。</p>
+  </div>
+  <p class="foot">数据来源：服务器日志（journalctl / MC 日志）+ GitHub 提交记录 · <a href="/status/">状态总览</a> · <a href="/">官网首页</a></p>
+</main>
+<script>document.querySelectorAll('.notice.click').forEach(function(n){n.addEventListener('click',function(){n.classList.toggle('open')})});</script>
+</body>
+</html>
