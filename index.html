@@ -6,7 +6,7 @@
 <title>哈密瓜生存服 · 22小时在线 Minecraft Java 服务器</title>
 <meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器。Paper 1.21.11 稳定版，22小时在线，正版离线双通，广州机房 BBR 加速直连。地址 mc-find.de5.net，复制即玩。">
 <meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,1.21.11,Paper,哈密瓜生存服,mc-find,MC开服">
-<link rel="canonical" href="https://mc-find.de5.net/">
+<link rel="preconnect" href="https://api.mcstatus.io"><link rel="dns-prefetch" href="https://api.mcsrvstat.us"><link rel="canonical" href="https://mc-find.de5.net/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="哈密瓜生存服 · 22小时在线">
@@ -135,11 +135,11 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 <div class="drawer-mask" id="drawer-mask"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head"><span>哈密瓜SMP</span><button class="drawer-close" id="drawer-close" aria-label="关闭">×</button></div>
-  <a href="/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;官网首页</a>
-  <a href="/status/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;服务状态</a>
-  <a href="/cmds/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;指令手册</a>
-  <a target="_blank" rel="noopener" href="https://www.hamiguaemoji.de5.net/" data-close><img class="dicon" src="/favicon.png" alt="">&nbsp;&nbsp;工作室主页</a>
-  <a target="_blank" rel="noopener" href="https://yindun.de5.net" data-close><img class="dicon" src="https://yindun.de5.net/icon.png" alt="" onerror="this.outerHTML='🛡️'">&nbsp;&nbsp;隐盾</a>
+  <a href="/" data-close><img class="dicon" loading="lazy" src="/favicon.png" alt="">&nbsp;&nbsp;官网首页</a>
+  <a href="/status/" data-close><img class="dicon" loading="lazy" src="/favicon.png" alt="">&nbsp;&nbsp;服务状态</a>
+  <a href="/cmds/" data-close><img class="dicon" loading="lazy" src="/favicon.png" alt="">&nbsp;&nbsp;指令手册</a>
+  <a target="_blank" rel="noopener" href="https://www.hamiguaemoji.de5.net/" data-close><img class="dicon" loading="lazy" src="/favicon.png" alt="">&nbsp;&nbsp;工作室主页</a>
+  <a target="_blank" rel="noopener" href="https://yindun.de5.net" data-close><img class="dicon" loading="lazy" src="https://yindun.de5.net/icon.png" alt="" onerror="this.outerHTML='🛡️'">&nbsp;&nbsp;隐盾</a>
   </aside>
 <script>
 (function(){
@@ -300,6 +300,7 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
 });
 /* 粒子背景 */
 var c=document.getElementById('particles'),ctx=c.getContext('2d');
+document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop)});
 function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight}rs();window.onresize=rs;
 var ps=[].concat.apply([],[0,0,0,0,0].map(function(){return[Math.random()*1,0]})).map(function(){
   return{x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004,r:Math.random()*1.6+.4}});
@@ -310,7 +311,7 @@ var ps=[].concat.apply([],[0,0,0,0,0].map(function(){return[Math.random()*1,0]})
     var g=ctx.createRadialGradient(p.x*c.width,p.y*c.height,0,p.x*c.width,p.y*c.height,p.r*6);
     g.addColorStop(0,'rgba(0,212,255,.5)');g.addColorStop(1,'transparent');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x*c.width,p.y*c.height,p.r*6,0,7);ctx.fill()});
-  requestAnimationFrame(loop)
+  if(!document.hidden)requestAnimationFrame(loop);else setTimeout(loop,1000)
 })();
 </script>
 </body>
