@@ -252,22 +252,12 @@ function copyAddr(){
     <div class="strip-cap"><span>22 小时前</span><span>现在</span></div>
   </div>
 
-  <div class="chart-card" id="heat">
-    <h4>近 7 天在线热力图（UTC+8）· <b id="heat_note">数据积累中</b></h4>
-    <div class="heat" id="heatgrid"></div>
-  </div>
 
   <div class="group" id="feedsec">
     <div class="group-title">实时动态 <small>· 公开游戏内事件 · 5 秒刷新</small></div>
     <div class="feed" id="feed"><div class="feed-row"><span class="txt">加载中…</span></div></div>
   </div>
 
-  <!-- 系统指标 -->
-  <div class="metrics">
-    <h3>系统指标 · 哈密瓜SMP</h3>
-    <div class="big" id="m_pl">~ -- 玩家</div>
-    <div class="sub" id="m_sub">广州机房 · BBR 直连 · 30ms 级延迟</div>
-  </div>
 
   <!-- 近期公告 -->
   <p class="foot">数据源：mcstatus.io（主）+ mcsrvstat.us（备）+ MCStat.org（统计） · <a href="/">← 返回主页</a></p>
@@ -312,7 +302,6 @@ function poll(){
       var main=document.getElementById('st_main');
       main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
       document.getElementById('pl_main').textContent=d.players.online;
-      document.getElementById('m_pl').textContent='~ '+d.players.online+' 玩家';
       if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'1.21.11')+'</span>';
       var probe=document.getElementById('st_probe');probe.textContent=ok?'运行正常':'数据源降级';
       
@@ -328,7 +317,6 @@ function poll(){
         var main=document.getElementById('st_main');
         main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
         document.getElementById('pl_main').textContent=(d.players&&d.players.online)||0;
-        document.getElementById('m_pl').textContent='~ '+((d.players&&d.players.online)||0)+' 玩家';
         var big=document.getElementById('big');
         big.className=ok?'ok':'bad';big.textContent=ok?'所有系统运行正常':'部分系统中断';
         document.getElementById('sline').textContent=ok?'服务器在线 · 广州机房 BBR 直连':'主服务器不可达 · 维护中或线路异常';
@@ -371,32 +359,48 @@ function fillKpis(){
 var TREND=[];
 function drawTrend(){
   var cv=document.getElementById('trendcv');if(!cv||!HIST.length)return;
-  var ctx=cv.getContext('2d');
   var day=HIST.filter(x=>x.t>Date.now()/1000-86400);
   if(!day.length)return;
   TREND=day;
-  var W=cv.width,Hh=cv.height,max=Math.max(1,Math.max.apply(null,day.map(x=>x.p||0)));
+  var dpr=window.devicePixelRatio||2;
+  var cw=cv.clientWidth||800,ch=cv.clientHeight||170;
+  cv.width=cw*dpr;cv.height=ch*dpr;
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  var W=cw,Hh=ch,max=Math.max(1,Math.max.apply(null,day.map(x=>x.p||0)));
   ctx.clearRect(0,0,W,Hh);
-  ctx.strokeStyle='#243040';ctx.lineWidth=1;
-  for(var i=0;i<=2;i++){var y=Hh-8-(Hh-24)*i/2;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-4,y);ctx.stroke();
-    ctx.fillStyle='#5b6b84';ctx.font='10px monospace';ctx.fillText(Math.round(max*i/2),6,y+3);}
-  ctx.strokeStyle='#3b82f6';ctx.lineWidth=2;ctx.beginPath();
-  day.forEach((x,i)=>{
-    var px=36+(W-44)*i/(day.length-1),py=Hh-8-(Hh-24)*(x.p||0)/max;
-    i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
-  ctx.stroke();
+  /* 网格与刻度 */
+  ctx.strokeStyle='rgba(36,48,64,.9)';ctx.lineWidth=1;
+  ctx.fillStyle='#8fa0b8';ctx.font='11px Consolas,monospace';
+  var steps=4;
+  for(var i=0;i<=steps;i++){
+    var y=Hh-20-(Hh-40)*i/steps;
+    ctx.beginPath();ctx.moveTo(44,y);ctx.lineTo(W-10,y);ctx.stroke();
+    ctx.fillText(Math.round(max*i/steps)+'人',4,y+4);
+  }
+  /* 小时刻度:0 6 12 18 24 */
+  var hr=[0,6,12,18,24];
+  hr.forEach(h=>{
+    var px=44+(W-56)*(h===24?1:h/24);
+    ctx.fillText(h+'时',px-12,Hh-4);
+  });
+  /* 曲线 + 渐变填充 */
+  var pt=day.map((x,i)=>[44+(W-56)*i/(day.length-1),Hh-20-(Hh-40)*(x.p||0)/max]);
+  ctx.beginPath();
+  pt.forEach((p,i)=>{i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});
+  ctx.lineTo(pt[pt.length-1][0],Hh-20);ctx.lineTo(pt[0][0],Hh-20);ctx.closePath();
+  var g=ctx.createLinearGradient(0,0,0,Hh);
+  g.addColorStop(0,'rgba(59,130,246,.28)');g.addColorStop(1,'rgba(59,130,246,0)');
+  ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();
+  pt.forEach((p,i)=>{i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});
+  ctx.strokeStyle='#3b82f6';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  /* 末点高亮 */
+  var lp=pt[pt.length-1];
+  ctx.beginPath();ctx.arc(lp[0],lp[1],4,0,7);ctx.fillStyle='#3b82f6';ctx.fill();
+  ctx.beginPath();ctx.arc(lp[0],lp[1],7,0,7);ctx.strokeStyle='rgba(59,130,246,.4)';ctx.lineWidth=2;ctx.stroke();
   document.getElementById('trend_now').textContent=(day[day.length-1].p||0)+' 人';
 }
 /* 7天热力图(占位骨架,mcstat 小时数据积累后自动填充) */
-function buildHeat(){
-  var g=document.getElementById('heatgrid');if(!g)return;
-  g.innerHTML='';
-  var days=['','12-21','12-22','12-23','12-24','12-25','12-26','12-27'];
-  days.forEach(d=>{var c=document.createElement('div');c.style.cssText='align-self:center';c.textContent=d;g.appendChild(c);});
-  for(var r=0;r<7;r++)for(var h=0;h<24;h++){
-    var i=document.createElement('i');i.dataset.t=(days[r+1]||'')+' '+h+':00';g.appendChild(i);}
-}
-buildHeat();
 /* 实时动态流 */
 var TAGS={chat:['发言','tag-chat'],death:['死亡','tag-death'],adv:['成就','tag-adv'],join:['进服','tag-join'],leave:['退服','tag-leave']};
 function loadFeed(){
