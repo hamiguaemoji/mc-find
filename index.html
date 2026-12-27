@@ -158,12 +158,9 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
   <p class="sub">免费公益生存服 · 正版离线双通 · 广州机房 BBR 直连 · 哈密瓜工作室出品</p>
   <div class="ipcard">
     <div class="ip" id="addr">mc-find.de5.net<small>多人游戏 → 添加服务器 → 粘贴此地址</small></div>
-    <button class="copybtn" onclick="copyAddr()">📋 一键复制地址</button>
-    <div class="liveplay" id="liveplay" style="margin-top:10px;font-size:14px;color:#4ade80;font-weight:600;display:none">🎮 正在游玩</div>
   </div>
   <div class="status" id="status"><span class="dot"></span><span id="stxt">正在检测服务器状态…</span></div>
   <div class="dash">
-    <div class="d"><b id="d_players">--</b><span>在线玩家</span></div>
     <div class="d"><b id="d_ver">--</b><span>服务端版本</span></div>
     <div class="d"><b>20.0</b><span>TPS 满血</span></div>
     <div class="d"><b>广州</b><span>机房节点</span></div>
@@ -283,12 +280,12 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
     el.classList.add('on');
     var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
     tx.textContent='服务器在线 · '+pl+'/'+mx+' 人 · 版本 '+(d.version||'1.21.11');
-    document.getElementById('d_players').textContent=pl+'/'+mx;var lp=document.getElementById('liveplay');if(lp){lp.style.display='block';lp.textContent='🎮 '+pl+' 人正在游玩';}
+    
     document.getElementById('d_ver').textContent=(d.version||'1.21.11');
   }else{
     el.classList.add('off');
     tx.textContent='服务器离线或线路繁忙 · 请稍后再试';
-    document.getElementById('d_players').textContent='0';var lp=document.getElementById('liveplay');if(lp){lp.style.display='block';lp.textContent='💤 当前无人在线';}
+    
     document.getElementById('d_ver').textContent='1.21.11';
   }
 }).catch(function(){
