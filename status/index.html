@@ -76,6 +76,29 @@ canvas{width:100%;height:170px;display:block}
 .notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:14px}
 .notice .d{font-family:var(--mono);color:#7fb3ff;font-size:12.5px}
 .notice .t{color:var(--dim);margin-top:2px}
+/* 3C3U 风新增 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:800;color:var(--blue);font-family:var(--mono)}
+.kpi span{font-size:12px;color:var(--dim)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:18px}}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+.chart-card h4{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:8px}
+.chart-card h4 b{color:var(--tx)}
+.heat{display:grid;grid-template-columns:44px repeat(24,1fr);gap:2px;font-size:10px;color:#5b6b84;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:2px;background:#16202e;cursor:default}
+.heat i:hover::after{content:attr(data-t);position:fixed;background:#000d;color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;z-index:9}
+.feed{margin-top:10px}
+.feed-row{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-top:8px;font-size:13.5px;align-items:baseline}
+.feed-row .t{font-family:var(--mono);color:#5b6b84;font-size:12px;flex:0 0 60px}
+.feed-row .tag{flex:0 0 auto;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600}
+.tag-chat{background:rgba(59,130,246,.18);color:#7fb3ff}
+.tag-death{background:rgba(255,107,107,.16);color:#ff8f8f}
+.tag-adv{background:rgba(62,224,143,.16);color:#5fe6a4}
+.tag-join{background:rgba(255,201,77,.16);color:#ffd66e}
+.tag-leave{background:rgba(169,182,198,.14);color:var(--dim)}
+.feed-row .who{color:var(--tx);font-weight:600}
+.feed-row .txt{color:var(--dim);word-break:break-all}
 .foot{text-align:center;padding:30px 0 6px;color:#5b6b84;font-size:12px}
 .foot a{color:#7fb3ff;text-decoration:none}
 @media(max-width:600px){.comp{padding:14px 12px}.banner h1{font-size:21px}.strip{gap:1px}.strip i{height:24px}.comp-name{font-size:13.5px}.comp-uptime{font-size:12px}.comp-status{font-size:12.5px}}
@@ -86,8 +109,11 @@ canvas{width:100%;height:170px;display:block}
 <div class="topbar">
   <a class="brand" href="/"><img src="/favicon.png" alt="哈密瓜工作室·哈密瓜SMP"><b>哈密瓜工作室·哈密瓜SMP</b></a>
   <nav class="topnav">
+    <a href="#top" class="cur">总览</a>
+    <a href="#trend">在线趋势</a>
+    <a href="#feed">实时动态</a>
+    <a href="#events">近期事件</a>
     <a href="/">官网首页</a>
-    <a href="/status/" class="cur">服务状态</a>
     <a href="/cmds/">指令手册</a>
     </nav>
   <span class="topbar-sp"></span>
@@ -164,6 +190,29 @@ canvas{width:100%;height:170px;display:block}
     </div>
   </div>
 
+  <div class="kpis" id="stat">
+    <div class="kpi"><b id="k_now">--</b><span>当前在线</span></div>
+    <div class="kpi"><b id="k_peak">--</b><span>24h 峰值</span></div>
+    <div class="kpi"><b id="k_tps">--</b><span>平均 TPS</span></div>
+    <div class="kpi"><b id="k_days">--</b><span>已记录天数</span></div>
+  </div>
+
+  <div class="chart-card" id="trend" style="margin-top:14px">
+    <h4>今日 22 小时在线趋势 · <b id="trend_now">-- 人</b></h4>
+    <canvas id="trendcv" width="720" height="120"></canvas>
+    <div class="strip-cap"><span>22 小时前</span><span>现在</span></div>
+  </div>
+
+  <div class="chart-card" id="heat">
+    <h4>近 7 天在线热力图（UTC+8）· <b id="heat_note">数据积累中</b></h4>
+    <div class="heat" id="heatgrid"></div>
+  </div>
+
+  <div class="group" id="feedsec">
+    <div class="group-title">实时动态 <small>· 公开游戏内事件 · 5 秒刷新</small></div>
+    <div class="feed" id="feed"><div class="feed-row"><span class="txt">加载中…</span></div></div>
+  </div>
+
   <!-- 系统指标 -->
   <div class="metrics">
     <h3>系统指标 · 哈密瓜SMP</h3>
@@ -172,7 +221,7 @@ canvas{width:100%;height:170px;display:block}
   </div>
 
   <!-- 近期公告 -->
-  <div class="group">
+  <div class="group" id="events">
     <div class="group-title">近期事件</div>
     <div class="notice"><div class="d">12-27</div><div class="t">登录密码系统上线（AuthMe）；MCStat 统计接入，30 天在线率开账。探针/服务器均正常。</div></div>
     <div class="notice"><div class="d">12-26 晚</div><div class="t">性能调优完成：内存余量 90Mi → 265Mi，开机 60s → 19.7s。</div></div>
@@ -262,6 +311,77 @@ fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('up_site').textContent=((d.periodStats['30d']||{}).uptimePct!=null?(d.periodStats['30d'].uptimePct||d.uptime||0):d.uptime||0)+'%';
   if(ls.onlinePlayers!=null)document.getElementById('m_pl').textContent='~ '+ls.onlinePlayers+' 玩家';
 }).catch(()=>{});
+/* ===== 3C3U 风扩展:KPI+趋势+热力+实时动态 ===== */
+/* KPI:当前在线/24h峰值/TPS/记录天数 */
+function fillKpis(){
+  var last=HIST.length?HIST[HIST.length-1]:null;
+  var day=HIST.filter(x=>x.t>Date.now()/1000-86400);
+  var peak=0;day.forEach(x=>{if(x.p>peak)peak=x.p});
+  document.getElementById('k_peak').textContent=peak;
+  if(last&&last.p!=null)document.getElementById('k_now').textContent=last.p;
+  var days=Math.max(1,Math.ceil((HIST.length?HIST[HIST.length-1].t-HIST[0].t:0)/86400)||1);
+  document.getElementById('k_days').textContent=days;
+  fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+    if(d&&d.latestStats&&d.latestStats.tps!=null){document.getElementById('k_tps').textContent=d.latestStats.tps;
+    document.getElementById('k_now').textContent=d.latestStats.onlinePlayers!=null?d.latestStats.onlinePlayers:document.getElementById('k_now').textContent;}
+  }).catch(()=>{});
+}
+/* 24h 在线趋势图 */
+function drawTrend(){
+  var cv=document.getElementById('trendcv');if(!cv||!HIST.length)return;
+  var ctx=cv.getContext('2d');
+  var day=HIST.filter(x=>x.t>Date.now()/1000-86400);
+  if(!day.length)return;
+  var W=cv.width,Hh=cv.height,max=Math.max(1,Math.max.apply(null,day.map(x=>x.p||0)));
+  ctx.clearRect(0,0,W,Hh);
+  ctx.strokeStyle='#243040';ctx.lineWidth=1;
+  for(var i=0;i<=2;i++){var y=Hh-8-(Hh-24)*i/2;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-4,y);ctx.stroke();
+    ctx.fillStyle='#5b6b84';ctx.font='10px monospace';ctx.fillText(Math.round(max*i/2),6,y+3);}
+  ctx.strokeStyle='#3b82f6';ctx.lineWidth=2;ctx.beginPath();
+  day.forEach((x,i)=>{
+    var px=36+(W-44)*i/(day.length-1),py=Hh-8-(Hh-24)*(x.p||0)/max;
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+  ctx.stroke();
+  document.getElementById('trend_now').textContent=(day[day.length-1].p||0)+' 人';
+}
+/* 7天热力图(占位骨架,mcstat 小时数据积累后自动填充) */
+function buildHeat(){
+  var g=document.getElementById('heatgrid');if(!g)return;
+  g.innerHTML='';
+  var days=['','12-21','12-22','12-23','12-24','12-25','12-26','12-27'];
+  days.forEach(d=>{var c=document.createElement('div');c.style.cssText='align-self:center';c.textContent=d;g.appendChild(c);});
+  for(var r=0;r<7;r++)for(var h=0;h<24;h++){
+    var i=document.createElement('i');i.dataset.t=(days[r+1]||'')+' '+h+':00';g.appendChild(i);}
+}
+buildHeat();
+/* 实时动态流 */
+var TAGS={chat:['发言','tag-chat'],death:['死亡','tag-death'],adv:['成就','tag-adv'],join:['进服','tag-join'],leave:['退服','tag-leave']};
+function loadFeed(){
+  fetch('/events.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+    if(!d||!d.events)return;
+    var el=document.getElementById('feed');el.innerHTML='';
+    d.events.slice().reverse().forEach(e=>{
+      var row=document.createElement('div');row.className='feed-row';
+      var tg=TAGS[e.type]||['事件','tag-leave'];
+      var who=e.player?'<span class="who">'+esc(e.player)+'</span> ':'';
+      row.innerHTML='<span class="t">'+esc(e.t)+'</span><span class="tag '+tg[1]+'">'+tg[0]+'</span><span class="txt">'+who+esc(e.text||'')+'</span>';
+      el.appendChild(row);
+    });
+    if(!d.events.length)el.innerHTML='<div class="feed-row"><span class="txt">今天还没有公开事件——服务器等人上线中</span></div>';
+  }).catch(()=>{});
+}
+function esc(s){return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+loadFeed();setInterval(loadFeed,5000);
+/* 锚点导航高亮 */
+document.querySelectorAll('.topnav a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(ev){
+    document.querySelectorAll('.topnav a').forEach(x=>x.classList.remove('cur'));
+    this.classList.add('cur');
+    var t=document.querySelector(this.getAttribute('href'));
+    if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+window.addEventListener('load',()=>{fillKpis();drawTrend();});
 </script>
 </body>
 </html>
