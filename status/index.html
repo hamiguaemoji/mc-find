@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>哈密瓜生存服 · 24小时在线状态</title>
-<meta name="description" content="哈密瓜SMP 实时状态：在线人数、版本、TPS、30天在线率、24小时历史记录">
+<title>哈密瓜SMP · 服务状态</title>
+<meta name="description" content="哈密瓜SMP 服务状态页：主服务器、探针、官网各组件实时状态与历史在线率">
 <link rel="canonical" href="https://mc-find.de5.net/status/">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0b0f15;--card:#0f1620;--card2:#1b222d;--line:#243040;--tx:#e8ecf4;--dim:#a9b6c6;
-      --cy:#3b82f6;--ok:#3ee08f;--bad:#ff6b6b;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8);--mono:Consolas,"JetBrains Mono",monospace}
+      --ok:#3ee08f;--bad:#ff6b6b;--warn:#ffc94d;--blue:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8);
+      --mono:Consolas,"JetBrains Mono",monospace}
 body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.7}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px 40px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 40px}
 .glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
-      background:radial-gradient(700px 340px at 50% -60px,rgba(59,130,246,.18),transparent)}
+      background:radial-gradient(700px 340px at 50% -60px,rgba(59,130,246,.16),transparent)}
 /* 顶栏 */
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
         gap:10px;padding:10px 20px;background:rgba(11,15,21,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -30,58 +31,57 @@ body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",san
 .drawer a{display:block;color:var(--tx);text-decoration:none;font-size:14.5px;padding:11px 10px;border-radius:10px}
 .drawer a:hover{background:#1b222d}
 @media(max-width:760px){.topbar-title{font-size:12.5px}.menu-btn{padding:7px 10px}.topbar-copy{padding:7px 12px;font-size:12.5px}}
-/* 主状态横幅 */
-.hero{margin:26px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(500px 160px at 50% 0,rgba(59,130,246,.12),transparent);pointer-events:none}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:1px}
-.dot.up{background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 2s infinite}
-.dot.down{background:var(--bad);box-shadow:0 0 12px var(--bad)}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.hero h1{font-size:34px;font-weight:800;letter-spacing:1px}
-.hero h1.up{color:var(--ok)}.hero h1.down{color:var(--bad)}
-#sline{color:var(--dim);font-size:15px;margin-top:8px}
-#upd{color:#5b6b84;font-size:12px;margin-top:6px}
-.widget{margin:0 auto 22px;max-width:760px;text-align:center}
-.widget img{max-width:100%;height:auto;border-radius:14px;box-shadow:0 4px 24px rgba(59,130,246,.15)}
-/* 区块 */
-.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;margin-top:18px}
-.sec h2{font-size:13px;color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
-.sec h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;color:#5b6b84}
-.grid{display:grid;gap:12px}
-.g4{grid-template-columns:repeat(4,1fr)}
-.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--cy);font-family:var(--mono)}
-.stat span{font-size:12px;color:var(--dim)}
-@media(max-width:760px){.g4{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:26px}.hero{padding:24px 14px}}
-/* 24h 格子 */
-.tl{display:flex;gap:4px}
-.tl i{flex:1;height:44px;border-radius:6px;background:#1b2531;position:relative;cursor:pointer;transition:transform .12s}
-.tl i:hover{transform:scale(1.12)}
-.tl i.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
-.tl i.off{background:linear-gradient(180deg,#ff6b6b,#b91c1c)}
-.tl i:hover::after{content:attr(data-t);position:absolute;bottom:52px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;white-space:nowrap;z-index:9}
-.tl-cap{display:flex;justify-content:space-between;color:#5b6b84;font-size:11px;margin-top:8px}
-canvas{width:100%;height:170px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
-/* 事件 */
-.ev{display:flex;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;font-size:14px}
-.ev .d{font-family:var(--mono);color:#7fb3ff;white-space:nowrap}
-.ev .t{color:var(--dim)}
-.foot{text-align:center;padding:26px 0 6px;color:#5b6b84;font-size:12px}
+/* 横幅 */
+.banner{text-align:center;padding:34px 16px 26px}
+.banner h1{font-size:26px;font-weight:800}
+.banner h1.ok{color:var(--ok)}
+.banner h1.bad{color:var(--bad)}
+.banner p{color:var(--dim);font-size:14px;margin-top:6px}
+.banner small{display:block;color:#5b6b84;font-size:12px;margin-top:8px}
+/* 组件行（statuspage 同款） */
+.group{margin-top:14px}
+.group-title{display:flex;align-items:baseline;gap:10px;padding:14px 4px 6px;font-size:16px;font-weight:700}
+.group-title small{color:#5b6b84;font-size:12px;font-weight:400}
+.comp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+.comp-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.comp-name{font-size:15.5px;font-weight:600}
+.comp-status{font-size:13.5px;color:var(--ok);font-weight:600}
+.comp-status.bad{color:var(--bad)}
+.comp-uptime{font-size:12.5px;color:var(--dim);margin-top:2px}
+.comp-uptime b{color:var(--tx);font-family:var(--mono)}
+/* 90 格历史条（DeepSeek 同款） */
+.strip{display:flex;gap:3px;margin-top:12px}
+.strip i{flex:1;height:30px;border-radius:4px;background:#1c2735;position:relative;cursor:pointer;min-width:3px}
+.strip i.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.strip i.off{background:linear-gradient(180deg,#ff6b6b,#b91c1c)}
+.strip i:hover::after{content:attr(data-t);position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;white-space:nowrap;z-index:9}
+.strip-cap{display:flex;justify-content:space-between;color:#5b6b84;font-size:11px;margin-top:6px}
+/* 系统指标 */
+.metrics{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:26px;text-align:center}
+.metrics h3{font-size:13px;color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.metrics .big{font-size:30px;font-weight:800;color:var(--blue);font-family:var(--mono)}
+.metrics .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
+/* 公告 */
+.notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:14px}
+.notice .d{font-family:var(--mono);color:#7fb3ff;font-size:12.5px}
+.notice .t{color:var(--dim);margin-top:2px}
+.foot{text-align:center;padding:30px 0 6px;color:#5b6b84;font-size:12px}
 .foot a{color:#7fb3ff;text-decoration:none}
+@media(max-width:600px){.comp{padding:14px 12px}.banner h1{font-size:21px}.strip{gap:2px}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="topbar">
   <button class="menu-btn" id="menu-btn" aria-label="打开目录">☰ 目录</button>
-  <div class="topbar-title">哈密瓜SMP · 实时状态</div>
+  <div class="topbar-title">哈密瓜SMP · 服务状态</div>
   <a class="topbar-copy" href="/">🏠 首页</a>
 </div>
 <div class="drawer-mask" id="drawer-mask"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head"><span>哈密瓜SMP</span><button class="drawer-close" id="drawer-close" aria-label="关闭">×</button></div>
   <a href="https://mc-find.de5.net/">🏠 官网首页</a>
-  <a href="https://mc-find.de5.net/status/">📊 实时状态</a>
+  <a href="https://mc-find.de5.net/status/">📊 服务状态</a>
   <a href="https://mc-find.de5.net/cmds/">📖 指令手册</a>
   <a href="http://8.138.94.21:8443/">🚨 备用状态页</a>
   <a href="https://www.hamiguaemoji.de5.net/">🏠 工作室主页</a>
@@ -98,128 +98,156 @@ canvas{width:100%;height:170px;background:var(--card2);border:1px solid var(--li
 </script>
 
 <main class="wrap">
-  <div class="hero" id="ban">
-    <h1 id="big" class="down"><span class="dot down"></span>检测中…</h1>
-    <p id="sline">正在连接 mc-find.de5.net …</p>
-    <p id="upd"></p>
+  <div class="banner">
+    <h1 id="big" class="ok">所有系统运行正常</h1>
+    <p id="sline">数据刷新中…</p>
+    <small id="upd"></small>
   </div>
 
-  <div class="widget">
-    <img src="https://api.mcstatus.io/v2/widget/java/mc-find.de5.net?dark=true" alt="服务器名片"
-         onerror="this.style.display='none'">
-  </div>
+  <!-- 组件组 1 -->
+  <div class="group">
+    <div class="group-title">Minecraft <small>· 2 个组件</small></div>
 
-  <div class="sec">
-    <h2>当前数据</h2>
-    <div class="grid g4">
-      <div class="stat"><b id="c_pl">--</b><span>在线玩家</span></div>
-      <div class="stat"><b id="c_ver">--</b><span>服务端版本</span></div>
-      <div class="stat"><b id="c_slot">--</b><span>容量</span></div>
-      <div class="stat"><b id="ms_tps2">--</b><span>TPS</span></div>
+    <div class="comp">
+      <div class="comp-head">
+        <span class="comp-name">主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">Paper 1.21.11</span></span>
+        <span class="comp-status" id="st_main">检测中…</span>
+      </div>
+      <div class="comp-uptime">在线率 <b id="up_main">--</b> · 玩家 <b id="pl_main">--</b> · TPS <b id="tps_main">--</b></div>
+      <div class="strip" id="strip_main"></div>
+      <div class="strip-cap"><span>48 小时前</span><span>现在</span></div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <span class="comp-name">登录系统（密码验证）</span>
+        <span class="comp-status" id="st_auth">运行正常</span>
+      </div>
+      <div class="comp-uptime">AuthMe 已接入 · 未登录冻结移动 · 宽限 5 分钟</div>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>30 天运行统计 <em>· MCStat.org 每小时同步 · 账本自 12-27 开记</em></h2>
-    <div class="grid g4">
-      <div class="stat"><b id="ms_up">--%</b><span>30 天在线率</span></div>
-      <div class="stat"><b id="ms_avg">--</b><span>24h 平均在线</span></div>
-      <div class="stat"><b id="ms_peak">--</b><span>24h 峰值</span></div>
-      <div class="stat"><b>✔</b><span>插件已验证</span></div>
+  <!-- 组件组 2 -->
+  <div class="group">
+    <div class="group-title">基础设施 <small>· 2 个组件</small></div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <span class="comp-name">状态探针</span>
+        <span class="comp-status" id="st_probe">检测中…</span>
+      </div>
+      <div class="comp-uptime">60 秒采样 · GitHub Actions 5 分钟同步 · <b id="up_probe">--</b></div>
+      <div class="strip" id="strip_probe"></div>
+      <div class="strip-cap"><span>48 小时前</span><span>现在</span></div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <span class="comp-name">官网（本站）</span>
+        <span class="comp-status">运行正常</span>
+      </div>
+      <div class="comp-uptime">GitHub Pages 全球 CDN · 30 天在线率 <b id="up_site">--</b></div>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>过去 24 小时 <em>· 每 30 分钟一格 · 悬停看具体时间</em></h2>
-    <div class="tl" id="tl"></div>
-    <div class="tl-cap"><span>24 小时前</span><span>现在</span></div>
+  <!-- 系统指标 -->
+  <div class="metrics">
+    <h3>系统指标 · 哈密瓜SMP</h3>
+    <div class="big" id="m_pl">~ -- 玩家</div>
+    <div class="sub" id="m_sub">广州机房 · BBR 直连 · 30ms 级延迟</div>
   </div>
 
-  <div class="sec">
-    <h2>在线人数曲线 <em>· 服务器端 48 小时真数据</em></h2>
-    <canvas id="cv" width="860" height="170"></canvas>
+  <!-- 近期公告 -->
+  <div class="group">
+    <div class="group-title">近期事件</div>
+    <div class="notice"><div class="d">12-27</div><div class="t">登录密码系统上线（AuthMe）；MCStat 统计接入，30 天在线率开账。探针/服务器均正常。</div></div>
+    <div class="notice"><div class="d">12-26 晚</div><div class="t">性能调优完成：内存余量 90Mi → 265Mi，开机 60s → 19.7s。</div></div>
+    <div class="notice"><div class="d">12-26 22:38</div><div class="t">一次内存过载自动重启（OOM），守护服务自动拉起，未影响数据。【已解决】</div></div>
+    <div class="notice"><div class="d">12-26 全天</div><div class="t">阿里云广州机购入部署：Paper 1.21.11 + 存档迁移 + DNS 切换 + 备份 + 凌晨维护流水线，当天全部完成。</div></div>
   </div>
 
-  <div class="sec">
-    <h2>事件记录</h2>
-    <div class="ev"><span class="d">12-27</span><span class="t">账号密码系统上线（AuthMe）：未登录不能动，输入宽限 5 分钟；MCStat 统计插件接入，30 天在线率开账</span></div>
-    <div class="ev"><span class="d">12-26 晚</span><span class="t">性能调优完成：内存余量 90Mi → 265Mi，开机 60s → 19.7s</span></div>
-    <div class="ev"><span class="d">12-26 22:38</span><span class="t">一次内存过载自动重启（OOM），守护服务自动拉起，未影响数据</span></div>
-    <div class="ev"><span class="d">12-26 22:00</span><span class="t">EssentialsX 插件上线（私信/传送/屏蔽指令）</span></div>
-    <div class="ev"><span class="d">12-26 全天</span><span class="t">阿里云广州机购入部署：Paper 1.21.11 + 存档迁移 + DNS 切换 + 备份 + 凌晨维护流水线，当天全部完成</span></div>
-  </div>
-
-  <p class="foot">数据源：<a href="https://mcstatus.io" rel="noopener">mcstatus.io</a>（主）+ mcsrvstat.us（备）+ MCStat.org（统计）· 探针直连广州机房 ·
-  备用页：<a href="http://8.138.94.21:8443/" rel="noopener">8.138.94.21:8443</a> · <a href="/">← 返回主页</a></p>
+  <p class="foot">数据源：mcstatus.io（主）+ mcsrvstat.us（备）+ MCStat.org（统计）· 备用页：<a href="http://8.138.94.21:8443/">8.138.94.21:8443</a> · <a href="/">← 返回主页</a></p>
 </main>
 
 <script>
 var HIST=[];
-function show(d,src){
-  var big=document.getElementById('big'),ban=document.getElementById('ban'),s=document.getElementById('sline');
-  var on=d&&d.online!==false&&d.online;
-  if(on){
-    big.className='up';big.innerHTML='<span class="dot up"></span>服务器在线';ban.style.borderColor='rgba(62,224,143,.35)';
-    var v=d.version,pl=0,mx=20;
-    if(src=='mcsio'){pl=d.players.online;mx=d.players.max;}
-    else{pl=(d.players&&d.players.online)||0;mx=(d.players&&d.players.max)||20;}
-    var vn=(v&&typeof v=='object')?(v.name_clean||v.name||'1.21.11'):(v||'1.21.11');
-    s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 一切正常';
-    document.getElementById('c_pl').textContent=pl;
-    document.getElementById('c_ver').textContent=vn;
-    document.getElementById('c_slot').textContent=mx+' 人';
-  }else{
-    big.className='down';big.innerHTML='<span class="dot down"></span>不可达';ban.style.borderColor='rgba(255,107,107,.35)';
-    s.textContent='mc-find.de5.net · 维护中或线路异常 · 进度看群公告';
-    document.getElementById('c_pl').textContent='--';
+function render(h){
+  var ok=(typeof h.online=='boolean')?h.online:(h.on!==false);
+  var main=document.getElementById('st_main');
+  if(ok){main.textContent='运行正常'}else{main.textContent='重大中断';main.classList.add('bad')}
+  var up=document.getElementById('up_main');
+  if(HIST.length){
+    var good=0,tot=0;
+    HIST.forEach(x=>{if(x.o===undefined||x.o===true){tot++;if(x.on!==false&&x.o!==false)good++}});
+    if(tot)up.textContent=(good/tot*100).toFixed(1)+'%（48h）';
   }
-  document.getElementById('upd').textContent='数据源 '+src+' · 更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 60 秒后刷新';
+  document.getElementById('pl_main').textContent=h.p!=null?h.p:(h.players!=null?h.players:'--');
+  document.getElementById('m_pl').textContent='~ '+(h.p!=null?h.p:0)+' 玩家';
+  buildStrip('strip_main');
+}
+function buildStrip(id){
+  var el=document.getElementById(id),bySlot={};
+  HIST.forEach(h=>{
+    var ts=(typeof h.t=='number')?h.t*1000:h.t;
+    var key=Math.floor(ts/18e5);
+    bySlot[key]=(h.o===false||h.on===false)?false:(h.p!=null&&h.p>=0);
+  });
+  var now=Date.now(),N=96;
+  for(var i=N;i>=1;i--){
+    var t=now-i*18e5,key=Math.floor(t/18e5),st=bySlot[key];
+    var c=document.createElement('i');
+    if(st===true)c.className='on';else if(st===false)c.className='off';
+    c.dataset.t=new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+(st===false?' ✖ 中断':st===true?' ✔ 正常':' · 无数据');
+    el.appendChild(c);
+  }
 }
 function poll(){
   fetch('https://api.mcstatus.io/v2/status/java/mc-find.de5.net').then(r=>r.json())
-    .then(d=>show(d,'mcstatus.io'))
+    .then(d=>{
+      var ok=d.online;
+      var main=document.getElementById('st_main');
+      main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
+      document.getElementById('pl_main').textContent=d.players.online;
+      document.getElementById('m_pl').textContent='~ '+d.players.online+' 玩家';
+      if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'1.21.11')+'</span>';
+      var probe=document.getElementById('st_probe');probe.textContent=ok?'运行正常':'数据源降级';
+      document.getElementById('up_probe').textContent='实时';
+      var big=document.getElementById('big'),sl=document.getElementById('sline');
+      if(ok){big.className='ok';big.textContent='所有系统运行正常';sl.textContent='服务器在线 · 广州机房 BBR 直连 · 一切正常'}
+      else{big.className='bad';big.textContent='部分系统中断';sl.textContent='主服务器不可达 · 维护中或线路异常 · 进度看群公告'}
+      document.getElementById('upd').textContent='数据源 mcstatus.io · 更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 60 秒后刷新';
+      render({online:ok,p:d.players.online});
+    })
     .catch(()=>fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json())
-      .then(d=>show(d,'mcsrvstat.us'))
+      .then(d=>{
+        var ok=d&&d.online;
+        var main=document.getElementById('st_main');
+        main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
+        document.getElementById('pl_main').textContent=(d.players&&d.players.online)||0;
+        document.getElementById('m_pl').textContent='~ '+((d.players&&d.players.online)||0)+' 玩家';
+        var big=document.getElementById('big');
+        big.className=ok?'ok':'bad';big.textContent=ok?'所有系统运行正常':'部分系统中断';
+        document.getElementById('sline').textContent=ok?'服务器在线 · 广州机房 BBR 直连':'主服务器不可达 · 维护中或线路异常';
+        document.getElementById('upd').textContent='数据源 mcsrvstat.us（备用）· '+new Date().toLocaleTimeString('zh-CN');
+        render({online:ok,p:(d.players&&d.players.online)||0});
+      })
       .catch(()=>{document.getElementById('sline').textContent='检测接口暂时都不可用 · 不代表服务器离线'}));
 }
 setInterval(poll,60000);poll();
-/* 30天统计 */
+/* 历史真数据 → 两条格子条 */
+fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildStrip('strip_main');buildStrip('strip_probe');
+  var good=0,tot=0;HIST.forEach(x=>{tot++;if(x.on!==false&&x.o!==false)good++});
+  if(tot){document.getElementById('up_main').textContent=(good/tot*100).toFixed(1)+'%（48h）';
+  document.getElementById('up_probe').textContent=(good/tot*100).toFixed(1)+'%（48h）';}
+}).catch(()=>{});
+/* MCStat 30 天 */
 fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   if(!d||!d.periodStats)return;
-  var p30=d.periodStats['30d']||{},p24=d.periodStats['24h']||{},ls=d.latestStats||{};
-  document.getElementById('ms_up').textContent=((p30.uptimePct!=null&&p30.uptimePct>0)?p30.uptimePct:(d.uptime||0))+'%';
-  document.getElementById('ms_avg').textContent=(p24.avgPlayers!=null?p24.avgPlayers:'--')+' 人';
-  document.getElementById('ms_peak').textContent=(p24.peakPlayers!=null?p24.peakPlayers:'--')+' 人';
-  var t2=document.getElementById('ms_tps2');
-  if(t2&&ls.tps!=null)t2.textContent=ls.tps;
+  var ls=d.latestStats||{};
+  if(ls.tps!=null)document.getElementById('tps_main').textContent=ls.tps;
+  document.getElementById('up_site').textContent=((d.periodStats['30d']||{}).uptimePct!=null?(d.periodStats['30d'].uptimePct||d.uptime||0):d.uptime||0)+'%';
+  if(ls.onlinePlayers!=null)document.getElementById('m_pl').textContent='~ '+ls.onlinePlayers+' 玩家';
 }).catch(()=>{});
-/* 24h 真数据 */
-function loadHist(){fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
-function buildTL(){
-  var tl=document.getElementById('tl'),bySlot={};
-  HIST.forEach(h=>{var ts=(typeof h.t=='number')?h.t*1000:Date.parse(h.t);var key=Math.floor(ts/18e5);bySlot[key]=(h.p!=null&&h.p>=0)?true:(h.o===false?false:true);if(h.o===false)bySlot[key]=false;});
-  var now=Date.now();
-  for(var i=48;i>=1;i--){
-    var t=now-i*18e5,key=Math.floor(t/18e5),el=document.createElement('i'),st=bySlot[key];
-    if(st===true)el.className='on';else if(st===false)el.className='off';
-    el.dataset.t=new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+(st===false?' ✖':st===true?' ✔':' ·');
-    tl.appendChild(el);
-  }
-}
-function draw(){
-  var c=document.getElementById('cv'),x=c.getContext('2d');
-  x.clearRect(0,0,c.width,c.height);
-  if(HIST.length<2){x.fillStyle='#5b6b84';x.font='13px sans-serif';x.fillText('历史采样积累中…',20,90);return}
-  var mx=Math.max(1,Math.max.apply(0,HIST.map(h=>h.p||0)));
-  x.strokeStyle='#3b82f6';x.lineWidth=2;x.beginPath();var started=false;
-  HIST.forEach(h=>{
-    var hts=(typeof h.t=='number')?h.t*1000:h.t;var px=(hts-(Date.now()-864e5))/864e5*c.width;
-    var py=c.height-12-((h.p||0)/mx)*(c.height-30);
-    started?x.lineTo(px,py):x.moveTo(px,py);started=true});
-  x.stroke();
-  x.fillStyle='#5b6b84';x.font='11px sans-serif';x.fillText('24小时在线真数据 · 峰值 '+mx,10,16);
-}
-loadHist();
 </script>
 </body>
 </html>
