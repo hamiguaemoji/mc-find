@@ -373,7 +373,7 @@ function drawTrend(){
   ctx.beginPath();ctx.arc(lp[0],lp[1],4,0,7);ctx.fillStyle='#3b82f6';ctx.fill();
   ctx.beginPath();ctx.arc(lp[0],lp[1],7,0,7);ctx.strokeStyle='rgba(59,130,246,.4)';ctx.lineWidth=2;ctx.stroke();
   var tn=(day[day.length-1].p||0);
-  document.getElementById('trend_now').textContent=tn==0?'0 人…没有一个人玩吗？':tn+' 人';
+  document.getElementById('trend_now').textContent=tn==0?'0 人…没有一个人玩吗？——哈甜心':tn+' 人';
 }
 /* 7天热力图(占位骨架,mcstat 小时数据积累后自动填充) */
 /* 实时动态流 */
@@ -389,7 +389,7 @@ function loadFeed(){
       row.innerHTML='<span class="t">'+esc(e.t)+'</span><span class="tag '+tg[1]+'">'+tg[0]+'</span><span class="txt">'+who+esc(e.text||'')+'</span>';
       el.appendChild(row);
     });
-    if(!d.events.length)el.innerHTML='<div class="feed-row"><span class="txt">❓ 没有一个人玩吗？——服务器等人上线中</span></div>';
+    if(!d.events.length)el.innerHTML='<div class="feed-row"><span class="txt">❓ 没有一个人玩吗？——服务器等人上线中 ——哈甜心</span></div>';
   }).catch(()=>{document.getElementById('feed').innerHTML='<div class="feed-row"><span class="txt">事件流暂时不可用(数据同步中)</span></div>';});
 }
 function esc(s){return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
