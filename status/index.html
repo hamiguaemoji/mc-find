@@ -90,67 +90,54 @@ footer{text-align:center;padding:26px 0;color:#5b6b84;font-size:12px}
 <script>
 var BIRTH=Date.parse('2026-12-26T22:00:00+08:00');
 document.getElementById('c_up').textContent=Math.max(1,Math.ceil((Date.now()-BIRTH)/864e5));
-/* 时间轴:30分钟一格 */
-var tl=document.getElementById('tl');
-try{
-  var hist=JSON.parse(localStorage.getItem('mc_tl')||'{}');
-  var now=Date.now(),cells=48;
+/* 时间轴:30分钟一格,数据=服务器真历史 */
+var HIST=[];
+function buildTL(){
+  var tl=document.getElementById('tl');tl.innerHTML='';
+  var cells=48,now=Date.now();
+  var bySlot={};
+  HIST.forEach(h=>{var k=Math.floor(h.t/18e5);bySlot[k]=h.on;});
   for(var i=cells-1;i>=0;i--){
-    var t=now-i*18e5, key=Math.floor(t/18e5);
-    var el=document.createElement('i');
-    var st=hist[key];
-    if(st==='on')el.className='on'; else if(st==='off')el.className='off';
-    el.dataset.t=new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+(st==='off'?' ✖':st==='on'?' ✔':' ·');
+    var t=now-i*18e5,key=Math.floor(t/18e5),el=document.createElement('i'),st=bySlot[key];
+    if(st===true)el.className='on';else if(st===false)el.className='off';
+    el.dataset.t=new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+(st===false?' ✖':st===true?' ✔':' ·');
     tl.appendChild(el);
   }
-}catch(e){}
-function draw(a){
+}
+function draw(){
   var c=document.getElementById('cv'),x=c.getContext('2d');
   x.clearRect(0,0,c.width,c.height);
-  if(a.length<2){x.fillStyle='#5b6b84';x.fillText('采样积累中…',20,90);return}
-  var mx=Math.max(1,Math.max.apply(0,a.map(p=>p.p)));
-  x.strokeStyle='#00d4ff';x.lineWidth=2;x.beginPath();
-  a.forEach((p,i)=>{var px=i/(a.length-1)*c.width,py=c.height-12-(p.p/mx)*(c.height-30);i?x.lineTo(px,py):x.moveTo(px,py)});
+  if(HIST.length<2){x.fillStyle='#5b6b84';x.fillText('历史采样积累中…',20,90);return}
+  var mx=Math.max(1,Math.max.apply(0,HIST.map(h=>h.p||0)));
+  x.strokeStyle='#00d4ff';x.lineWidth=2;x.beginPath();var started=false;
+  HIST.forEach(h=>{
+    var px=(h.t-(Date.now()-864e5))/864e5*c.width;
+    var py=c.height-12-((h.p||0)/mx)*(c.height-30);
+    started?x.lineTo(px,py):x.moveTo(px,py);started=true});
   x.stroke();
-  x.fillStyle='#5b6b84';x.font='11px sans-serif';x.fillText('峰值在线 '+mx,10,16);
+  x.fillStyle='#5b6b84';x.font='11px sans-serif';x.fillText('24小时在线真数据 · 峰值 '+mx,10,16);
 }
-var sess=JSON.parse(localStorage.getItem('mc_sess')||'[]');
-function sample(pl){
-  sess.push({t:Date.now(),p:pl});
-  sess=sess.filter(x=>Date.now()-x.t<7200e3);
-  localStorage.setItem('mc_sess',JSON.stringify(sess));draw(sess);
-  var hist=JSON.parse(localStorage.getItem('mc_tl')||'{}');
-  hist[Math.floor(Date.now()/18e5)]=pl>0||pl===0?'on':'off';
-  localStorage.setItem('mc_tl',JSON.stringify(hist));
-  /* 重建时间轴 */
-  var tl=document.getElementById('tl');tl.innerHTML='';
-  var now=Date.now(),cells=48;
-  for(var i=cells-1;i>=0;i--){
-    var t=now-i*18e5,key=Math.floor(t/18e5),el=document.createElement('i'),st=hist[key];
-    if(st==='on')el.className='on';else if(st==='off')el.className='off';
-    el.dataset.t=new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+(st==='off'?' ✖':st==='on'?' ✔':' ·');
-    tl.appendChild(el);
-  }
-}
-draw(sess);setInterval(poll,60000);poll();
+function loadHist(){fetch('history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
+loadHist();setInterval(poll,60000);poll();
 function poll(){
-  fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
+  fetch('status.json?ts='+Date.now()).then(r=>r.json()).then(d=>{
     var big=document.getElementById('big'),ban=document.getElementById('ban'),s=document.getElementById('sline');
     if(d&&d.online){
       big.className='up';big.textContent='服务器在线';ban.classList.remove('down');
       var pl=d.players?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:20;
-      s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 一切正常';
+      var ver=(d.version&&d.version.name)||'1.21.11';
+      s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 数据来自服务器探针 · 每5分钟更新';
       document.getElementById('c_pl').textContent=pl+'/'+mx;
-      document.getElementById('c_ver').textContent=d.version||'1.21.11';
+      document.getElementById('c_ver').textContent=ver;
       document.getElementById('c_slot').textContent=mx+' 人';
-      sample(pl);
     }else{
       big.className='down';big.textContent='不可达';ban.classList.add('down');
       s.textContent='mc-find.de5.net · 维护中或线路异常 · 进度看群公告';
-      document.getElementById('c_pl').textContent='--';sample(-1);
+      document.getElementById('c_pl').textContent='--';
     }
     document.getElementById('upd').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 60 秒后刷新';
-  }).catch(()=>{document.getElementById('sline').textContent='检测接口不可用 · 不代表服务器离线'});
+    loadHist();
+  }).catch(()=>{document.getElementById('sline').textContent='探针暂未返回 · 下轮5分钟自动补'});
 }
 </script>
 </body>
