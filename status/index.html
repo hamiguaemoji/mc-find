@@ -184,7 +184,7 @@ function poll(){
 }
 setInterval(poll,60000);poll();
 /* 30天统计 */
-fetch('mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   if(!d||!d.periodStats)return;
   var p30=d.periodStats['30d']||{},p24=d.periodStats['24h']||{},ls=d.latestStats||{};
   document.getElementById('ms_up').textContent=((p30.uptimePct!=null&&p30.uptimePct>0)?p30.uptimePct:(d.uptime||0))+'%';
@@ -194,7 +194,7 @@ fetch('mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   if(t2&&ls.tps!=null)t2.textContent=ls.tps;
 }).catch(()=>{});
 /* 24h 真数据 */
-function loadHist(){fetch('history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
+function loadHist(){fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
 function buildTL(){
   var tl=document.getElementById('tl'),bySlot={};
   HIST.forEach(h=>{var ts=(typeof h.t=='number')?h.t*1000:Date.parse(h.t);var key=Math.floor(ts/18e5);bySlot[key]=(h.p!=null&&h.p>=0)?true:(h.o===false?false:true);if(h.o===false)bySlot[key]=false;});
