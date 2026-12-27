@@ -14,11 +14,11 @@ jobs:
           curl -s --max-time 30 http://8.138.94.21:8443/status.json > status.json
           curl -s --max-time 30 http://8.138.94.21:8443/history.json > history.json || echo "[]" > history.json
           curl -s --max-time 30 http://8.138.94.21:8443/mcstat.json > mcstat.json || echo "{}" > mcstat.json
-          curl -s --max-time 30 http://8.138.94.21:8443/mcstat.json > mcstat.json || echo "{}" > mcstat.json
+          curl -s --max-time 30 http://8.138.94.21:8443/events.json > events.json || echo "{}" > events.json
       - name: commit
         run: |
           git config user.name hamiguaemoji
           git config user.email hamiguaemoji@users.noreply.github.io
-          git add status.json history.json mcstat.json mcstat.json
+          git add status.json history.json mcstat.json events.json
           git diff --cached --quiet || git commit -m "status sync $(date -u +%H:%M)"
           git push
