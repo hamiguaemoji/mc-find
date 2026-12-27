@@ -138,24 +138,34 @@ function draw(){
 }
 function loadHist(){fetch('history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
 setInterval(poll,60000);poll();
-function poll(){
-  fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
-    var big=document.getElementById('big'),ban=document.getElementById('ban'),s=document.getElementById('sline');
-    if(d&&d.online){
-      big.className='up';big.textContent='服务器在线';ban.classList.remove('down');
-      var pl=d.players?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:20;
-      s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 一切正常';
-      document.getElementById('c_pl').textContent=pl+'/'+mx;
-      document.getElementById('c_ver').textContent=d.version||'1.21.11';
-      document.getElementById('c_slot').textContent=mx+' 人';
-    }else{
-      big.className='down';big.textContent='不可达';ban.classList.add('down');
-      s.textContent='mc-find.de5.net · 维护中或线路异常 · 进度看群公告';
-      document.getElementById('c_pl').textContent='--';
-    }
-    document.getElementById('upd').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 60 秒后刷新';
-  }).catch(()=>{document.getElementById('sline').textContent='检测接口暂时不可用 · 不代表服务器离线'});
+function show(d,src){
+  var big=document.getElementById('big'),ban=document.getElementById('ban'),s=document.getElementById('sline');
+  if(d&&d.online!==false&&d.online){
+    big.className='up';big.textContent='服务器在线';ban.classList.remove('down');
+    var pl=0,mx=20;
+    if(src=='mcsio'){pl=d.players.online;mx=d.players.max;
+      document.getElementById('c_ver').textContent=d.version.name_clean||'1.21.11';}
+    else{pl=(d.players&&d.players.online)||0;mx=(d.players&&d.players.max)||20;
+      document.getElementById('c_ver').textContent=d.version||'1.21.11';}
+    s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 一切正常';
+    document.getElementById('c_pl').textContent=pl+'/'+mx;
+    document.getElementById('c_slot').textContent=mx+' 人';
+    document.getElementById('upd').textContent='数据源 '+src+' · 更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 60 秒后刷新';
+  }else{
+    big.className='down';big.textContent='不可达';ban.classList.add('down');
+    s.textContent='mc-find.de5.net · 维护中或线路异常 · 进度看群公告';
+    document.getElementById('c_pl').textContent='--';
+    document.getElementById('upd').textContent='数据源 '+src+' 报告离线 · '+new Date().toLocaleTimeString('zh-CN');
+  }
 }
+function poll(){
+  fetch('https://api.mcstatus.io/v2/status/java/mc-find.de5.net').then(r=>r.json())
+    .then(d=>show(d,'mcstatus.io'))
+    .catch(()=>fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json())
+      .then(d=>show(d,'mcsrvstat.us'))
+      .catch(()=>{document.getElementById('sline').textContent='检测接口暂时都不可用 · 不代表服务器离线'}));
+}
+setInterval(poll,60000);poll();
 </script>
 </body>
 </html>
