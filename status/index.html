@@ -42,6 +42,25 @@ canvas{width:100%;height:170px;background:var(--card);border:1px solid var(--lin
 .ev .t{color:var(--dim)}
 a.back{color:#7de8ff;text-decoration:none;font-size:14px}
 footer{text-align:center;padding:26px 0;color:#5b6b84;font-size:12px}
+
+/* 顶栏(隐盾同款) */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+        gap:10px;padding:10px 0;background:rgba(10,12,18,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.menu-btn{background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:13.5px;
+          padding:8px 12px;border-radius:10px;font-family:inherit}
+.topbar-title{font-size:13.5px;color:var(--dim);flex:1;text-align:center}
+.topbar-copy{font-size:13.5px;color:#fff;background:var(--grad);padding:8px 14px;border-radius:10px;font-weight:600;flex:0 0 auto;border:none;cursor:pointer}
+.drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:30}
+.drawer-mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:236px;background:#0f1620;border-right:1px solid var(--line);
+        transform:translateX(-100%);transition:transform .24s ease;z-index:31;padding:16px 12px;overflow-y:auto}
+.drawer.on{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px}
+.drawer-close{background:none;border:none;color:var(--dim);font-size:22px;cursor:pointer}
+.drawer a{display:block;color:var(--tx);text-decoration:none;font-size:14.5px;padding:11px 10px;border-radius:10px}
+.drawer a:hover{background:#1a2331}
+@media(max-width:760px){.topbar-title{font-size:12.5px}.menu-btn{padding:7px 10px}.topbar-copy{padding:7px 12px;font-size:12.5px}}
+
 </style>
 </head>
 <body>
