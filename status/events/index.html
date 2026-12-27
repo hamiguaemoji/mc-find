@@ -118,6 +118,18 @@ canvas{width:100%;height:170px;display:block}
 .foot{text-align:center;padding:30px 0 6px;color:#5b6b84;font-size:12px}
 .foot a{color:#7fb3ff;text-decoration:none}
 @media(max-width:600px){.comp{padding:14px 12px}.banner h1{font-size:21px}.strip{gap:1px}.strip i{height:24px}.comp-name{font-size:13.5px}.comp-uptime{font-size:12px}.comp-status{font-size:12.5px}}
+.badge-ok{display:inline-block;background:rgba(62,224,143,.15);color:var(--ok);font-size:13px;font-weight:700;padding:4px 14px;border-radius:8px}
+.comprow{padding:7px 0;font-size:14px}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.cdot.ok{background:var(--ok)}.cdot.bad{background:var(--bad)}.cdot.warn{background:var(--warn)}
+.upd{border-left:2px solid var(--line);margin:6px 0 6px 4px;padding-left:16px;position:relative;padding-bottom:14px}
+.upd-head{display:flex;align-items:center;gap:8px}
+.upd-head b{color:var(--tx);font-size:14px}
+.upd-t{color:#5b6b84;font-size:12.5px;font-family:var(--mono)}
+.upd p{color:var(--dim);font-size:13.5px;margin:4px 0}
+.compstat{background:var(--card2);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--dim);display:inline-block}
+.dot2{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px}
+.dot2.ok{background:var(--ok)}.dot2.bad{background:var(--bad)}.dot2.warn{background:var(--warn)}
 </style>
 </head>
 <body>
@@ -170,57 +182,29 @@ function copyAddr(){
   </div>
   <div class="group">
     <div class="group-title">✅ 已完成事件 <small>· 起止时间 · 原因 · 耗时 · 改动（点击展开详情）</small></div>
-        <div class="notice click"><div class="d">12-27 15:51 → 15:57 · 耗时 6 分钟</div><div class="t">状态页公告与精简——原因：通知玩家测试阶段回档安排。改动：发布回档预告；删除登录系统/探针/官网三个冗余组件行；趋势图新增悬停显示时刻与人数。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>状态页公告与精简</b> · 原因：<b>通知玩家测试阶段回档安排</b> · 改动：<b>发布回档预告；删除登录系统/探针/官网三个冗余组件行；趋势图新增悬停显示时刻与人数。</b></div>
-      </div></div>
+        <a class="notice click" href="/status/incidents/announce-test-20261227/"><div class="d">12-27 15:51 → 15:57 · 耗时 6 分钟</div><div class="t">状态页公告与精简——原因：通知玩家测试阶段回档安排。改动：发布回档预告；删除登录系统/探针/官网三个冗余组件行；趋势图新增悬停显示时刻与人数。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice click"><div class="d">12-27 15:24 → 15:27 · 耗时 3 分钟</div><div class="t">官网内容大改版——原因：补充服务器介绍类内容。改动：新增「这个服」自介段、最新动态时间线、实时在线人数。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>官网内容大改版</b> · 原因：<b>补充服务器介绍类内容</b> · 改动：<b>新增「这个服」自介段、最新动态时间线、实时在线人数。</b></div>
-      </div></div>
+    <a class="notice click" href="/status/incidents/web-v2-20261227/"><div class="d">12-27 15:24 → 15:27 · 耗时 3 分钟</div><div class="t">官网内容大改版——原因：补充服务器介绍类内容。改动：新增「这个服」自介段、最新动态时间线、实时在线人数。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice click"><div class="d">12-27 14:38 · 耗时 —</div><div class="t">指令手册核验——原因：部分指令未经实证。改动：对照 EssentialsX 插件 605 条真实命令，删除 8 条不可用指令，保留 11 条全实证。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>指令手册核验</b> · 原因：<b>部分指令未经实证</b> · 改动：<b>对照 EssentialsX 插件 605 条真实命令，删除 8 条不可用指令，保留 11 条全实证。</b></div>
-      </div></div>
+    <a class="notice click" href="/status/incidents/cmds-check-20261227/"><div class="d">12-27 14:38 · 耗时 —</div><div class="t">指令手册核验——原因：部分指令未经实证。改动：对照 EssentialsX 插件 605 条真实命令，删除 8 条不可用指令，保留 11 条全实证。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice click"><div class="d">12-27 12:44 · 耗时 —</div><div class="t">状态页整页重写——原因：旧版统计卡渲染错乱（内容溢出到页面尾部）。改动：按专业 statuspage 模板重构，修复时间戳与数据路径两处 bug。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>状态页整页重写</b> · 原因：<b>旧版统计卡渲染错乱（内容溢出到页面尾部）</b> · 改动：<b>按专业 statuspage 模板重构，修复时间戳与数据路径两处 bug。</b></div>
-      </div></div>
+    <a class="notice click" href="/status/incidents/status-v2-20261227/"><div class="d">12-27 12:44 · 耗时 —</div><div class="t">状态页整页重写——原因：旧版统计卡渲染错乱（内容溢出到页面尾部）。改动：按专业 statuspage 模板重构，修复时间戳与数据路径两处 bug。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice impact-row click"><div class="d">12-27 12:21 · 停机 25 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">AuthMe 登录系统上线 + McStat 统计接入<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="dl-title">完整时间线（服务器日志原文）</div>
-        <div class="tl">
-          <div class="tl-item2 first"><b>12-27 12:20</b>插件上传完成，准备重启（当时 0 人在线，不影响任何人）</div>
-          <div class="tl-item2"><b>12-27 12:21:10</b>AuthMe v6.1.0 启用：进服需 /register 注册，未登录冻结移动，密码输入宽限 5 分钟</div>
-          <div class="tl-item2 last"><b>12-27 12:21:39</b>McStat v1.2.2 连接成功（服务器名「哈密瓜SMP」），30 天在线率正式开账</div>
-        </div>
-        <div class="meta">影响组件：<b>主服务器（停机 25 秒）</b> · 根因：<b> planned 重启</b> · 改动：<b>新增 /register /login /changepassword 三条指令</b></div>
-      </div></div>
+    <a class="notice impact-row click" href="/status/incidents/authme-20261227/"><div class="d">12-27 12:21 · 停机 25 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">AuthMe 登录系统上线 + McStat 统计接入<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice click"><div class="d">12-26 22:54 · 耗时 —</div><div class="t">EssentialsX 装机——原因：基础玩家指令需求。改动：私聊/传送/设家/屏蔽等指令解禁（装机 22:54 完成，未单独停机，随下次重启生效）。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>EssentialsX 装机</b> · 原因：<b>基础玩家指令需求</b> · 改动：<b>私聊/传送/设家/屏蔽等指令解禁（装机 22:54 完成，未单独停机，随下次重启生效）。</b></div>
-      </div></div>
+    <a class="notice click" href="/status/incidents/essentials-20261226/"><div class="d">12-26 22:54 · 耗时 —</div><div class="t">EssentialsX 装机——原因：基础玩家指令需求。改动：私聊/传送/设家/屏蔽等指令解禁（装机 22:54 完成，未单独停机，随下次重启生效）。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice click"><div class="d">12-26 22:28 → 22:44 · 耗时 16 分钟</div><div class="t">状态页与指令手册上线——原因：玩家需要查状态与指令。改动：新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架。<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="meta">改动内容：<b>状态页与指令手册上线</b> · 原因：<b>玩家需要查状态与指令</b> · 改动：<b>新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架。</b></div>
-      </div></div>
+    <a class="notice click" href="/status/incidents/web-launch-20261226/"><div class="d">12-26 22:28 → 22:44 · 耗时 16 分钟</div><div class="t">状态页与指令手册上线——原因：玩家需要查状态与指令。改动：新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架。<span class="chev">▶</span></div>
+      </a>
 
-    <div class="notice impact-row click"><div class="d">12-26 22:03:21 → 22:04:14 · 耗时 53 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">内存过载自动重启（OOM）<span class="chev">▶</span></div>
-      <div class="detail">
-        <div class="dl-title">完整时间线（journalctl 原始记录）</div>
-        <div class="tl">
-          <div class="tl-item2 first"><b>12-26 22:03:21</b>内核 oom-killer 触发，java 进程（MC 服务端）被强制终止，服务停止响应</div>
-          <div class="tl-item2"><b>12-26 22:03:31</b>systemd 守护服务检测到崩溃，自动重新拉起 mcserver.service（仅 10 秒）</div>
-          <div class="tl-item2 last"><b>12-26 22:04:14</b>服务端加载完成，恢复玩家进入，全程数据无损失</div>
-        </div>
-        <div class="meta">影响组件：<b>主服务器（停机 53 秒）</b> · 根因：<b>内存耗尽（当时未配 2G swap）</b> · 后续措施：<b>已配置 2G swap，此后再未发生 OOM</b></div>
-      </div></div>
+    <a class="notice impact-row click" href="/status/incidents/oom-20261226/"><div class="d">12-26 22:03:21 → 22:04:14 · 耗时 53 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">内存过载自动重启（OOM）<span class="chev">▶</span></div>
+      </a>
 
   </div>
   <p class="foot">数据来源：服务器日志（journalctl / MC 日志）+ GitHub 提交记录 · <a href="/status/">← 返回状态总览</a></p>
