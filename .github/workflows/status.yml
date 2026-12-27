@@ -10,14 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: fetch real status
-        env:
-          KEY: ${{ secrets.ECS_KEY }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no root@8.138.94.21 'cat /var/www/mcstatus/status.json' > status.json
-          ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no root@8.138.94.21 'cat /var/www/mcstatus/history.json' > history.json || echo "[]" > history.json
+          curl -s --max-time 30 http://8.138.94.21:8443/status.json > status.json
+          curl -s --max-time 30 http://8.138.94.21:8443/history.json > history.json || echo "[]" > history.json
       - name: commit
         run: |
           git config user.name hamiguaemoji
