@@ -133,7 +133,7 @@ function draw(){
   x.clearRect(0,0,c.width,c.height);
   if(HIST.length<2){x.fillStyle='#5b6b84';x.fillText('历史采样积累中…',20,90);return}
   var mx=Math.max(1,Math.max.apply(0,HIST.map(h=>h.p||0)));
-  x.strokeStyle='#00d4ff';x.lineWidth=2;x.beginPath();var started=false;
+  x.strokeStyle='#3b82f6';x.lineWidth=2;x.beginPath();var started=false;
   HIST.forEach(h=>{
     var px=(h.t-(Date.now()-864e5))/864e5*c.width;
     var py=c.height-12-((h.p||0)/mx)*(c.height-30);
@@ -149,9 +149,9 @@ function show(d,src){
     big.className='up';big.textContent='服务器在线';ban.classList.remove('down');
     var pl=0,mx=20;
     if(src=='mcsio'){pl=d.players.online;mx=d.players.max;
-      document.getElementById('c_ver').textContent=d.version.name_clean||'1.21.11';}
+      var v=d.version;document.getElementById('c_ver').textContent=(v&&typeof v=='object')?(v.name_clean||v.name||'1.21.11'):(v||'1.21.11');}
     else{pl=(d.players&&d.players.online)||0;mx=(d.players&&d.players.max)||20;
-      document.getElementById('c_ver').textContent=d.version||'1.21.11';}
+      var v=d.version;document.getElementById('c_ver').textContent=(v&&typeof v=='object')?(v.name||v.name_clean||'1.21.11'):(v||'1.21.11');}
     s.textContent='mc-find.de5.net · 广州机房 BBR 直连 · 一切正常';
     document.getElementById('c_pl').textContent=pl+'/'+mx;
     document.getElementById('c_slot').textContent=mx+' 人';
