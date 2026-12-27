@@ -80,6 +80,7 @@ canvas{width:100%;height:170px;display:block}
 .morebox:hover{border-color:#3b82f6;background:rgba(59,130,246,.06)}
 .impact{display:inline-block;background:rgba(255,107,107,.16);color:#ff8f8f;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:1px}
 .notice.impact-row{border-left-color:var(--bad)}
+a.notice{display:block;text-decoration:none;color:inherit}
 .notice.click{cursor:pointer;transition:border-color .15s,background .15s}
 .notice.click:hover{border-color:#3b82f6;background:rgba(59,130,246,.05)}
 .notice .chev{float:right;color:#5b6b84;font-size:12px;transition:transform .2s}
@@ -276,6 +277,7 @@ function poll(){
       var main=document.getElementById('st_main');
       main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
       document.getElementById('pl_main').textContent=d.players.online;
+      document.getElementById('k_now').textContent=d.players.online;
       if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'1.21.11')+'</span>';
       var probe=document.getElementById('st_probe');probe.textContent=ok?'运行正常':'数据源降级';
       
@@ -305,6 +307,8 @@ fetch('/history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildStr
   var good=0,tot=0;HIST.forEach(x=>{if(x.on!==undefined&&x.o!==undefined){tot++;if(x.on!==false&&x.o!==false)good++}});
   if(tot){document.getElementById('up_main').textContent=(good/tot*100).toFixed(1)+'%（有数据时段 · 数据积累中）';
   document.getElementById('up_probe').textContent=(good/tot*100).toFixed(1)+'%（48h）';}
+  if(typeof fillKpis==='function')fillKpis();
+  if(typeof drawTrend==='function')drawTrend();
 }).catch(()=>{});
 /* MCStat 30 天 */
 fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
@@ -326,7 +330,7 @@ function fillKpis(){
   document.getElementById('k_days').textContent=days;
   fetch('/mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
     if(d&&d.latestStats&&d.latestStats.tps!=null){document.getElementById('k_tps').textContent=d.latestStats.tps;
-    document.getElementById('k_now').textContent=d.latestStats.onlinePlayers!=null?d.latestStats.onlinePlayers:document.getElementById('k_now').textContent;}
+}
   }).catch(()=>{});
 }
 /* 24h 在线趋势图 */
