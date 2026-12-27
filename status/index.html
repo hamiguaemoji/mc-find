@@ -197,7 +197,7 @@ fetch('mcstat.json?t='+Date.now()).then(r=>r.json()).then(d=>{
 function loadHist(){fetch('history.json?ts='+Date.now()).then(r=>r.json()).then(h=>{HIST=h;buildTL();draw()}).catch(()=>{})}
 function buildTL(){
   var tl=document.getElementById('tl'),bySlot={};
-  HIST.forEach(h=>{var key=Math.floor((Date.parse(h.t)-0)/18e5);bySlot[key]=(h.p!=null&&h.p>=0)?true:(h.o===false?false:true);if(h.o===false)bySlot[key]=false;});
+  HIST.forEach(h=>{var ts=(typeof h.t=='number')?h.t*1000:Date.parse(h.t);var key=Math.floor(ts/18e5);bySlot[key]=(h.p!=null&&h.p>=0)?true:(h.o===false?false:true);if(h.o===false)bySlot[key]=false;});
   var now=Date.now();
   for(var i=48;i>=1;i--){
     var t=now-i*18e5,key=Math.floor(t/18e5),el=document.createElement('i'),st=bySlot[key];
@@ -213,7 +213,7 @@ function draw(){
   var mx=Math.max(1,Math.max.apply(0,HIST.map(h=>h.p||0)));
   x.strokeStyle='#3b82f6';x.lineWidth=2;x.beginPath();var started=false;
   HIST.forEach(h=>{
-    var px=(h.t-(Date.now()-864e5))/864e5*c.width;
+    var hts=(typeof h.t=='number')?h.t*1000:h.t;var px=(hts-(Date.now()-864e5))/864e5*c.width;
     var py=c.height-12-((h.p||0)/mx)*(c.height-30);
     started?x.lineTo(px,py):x.moveTo(px,py);started=true});
   x.stroke();
