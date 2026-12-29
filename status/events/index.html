@@ -199,11 +199,27 @@ function copyAddr(){
 <main class="wrap">
   <div class="banner">
     <h1 class="ok">事件历史档案</h1>
-    <p>哈密瓜SMP 全部已完成事件 · 共 8 件 · 按日期倒序</p>
+    <p>哈密瓜SMP 全部已完成事件 · 共 10 件 · 按日期倒序</p>
     <small><a href="/status/" style="color:#7fb3ff">← 返回状态总览</a></small>
   </div>
   <div class="group">
     <div class="group-title">✅ 已完成事件 <small>· 点卡片看每条详情</small></div>
+
+    <div class="day">
+      <div class="day-h">12 月 29 日（周二）<span>2 件</span></div>
+      <a class="ev" href="/status/incidents/login-hardening-20261229/">
+        <div class="ev-top"><span class="ev-t">20:44 → 21:19</span><span class="chip">35 分钟</span></div>
+        <div class="ev-name">登录体系加固 + 引导卡 1.2.1</div>
+        <div class="ev-desc">改动：AuthMe 放宽同 WiFi 注册 3 个号、错密码不再被踢；IdentityGuard 1.1 三次错踢出+10 秒冷却、五次锁 15 分钟；引导卡 1.2.1 加官网链接与 /guide 重看</div>
+        <span class="ev-go">›</span>
+      </a>
+      <a class="ev" href="/status/incidents/anticheat-20261229/">
+        <div class="ev-top"><span class="ev-t">22:41 → 23:39</span><span class="chip">58 分钟</span></div>
+        <div class="ev-name">反作弊 + 反 X-ray 上线</div>
+        <div class="ev-desc">改动：FreedomChat 禁聊天举报；GrimAC 反作弊；Paper Anti-Xray engine 2；PacketEvents 解锁未登录背包保护；封 1.20.5~1.21.4 漏洞版本；关 RCON；账号锁持久化</div>
+        <span class="ev-go">›</span>
+      </a>
+    </div>
 
     <div class="day">
       <div class="day-h">12 月 27 日（周日）<span>5 件</span></div>
