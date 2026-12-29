@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>哈密瓜SMP · 事件历史档案</title>
-<meta name="description" content="哈密瓜SMP 服务状态页：主服务器、探针、官网各组件实时状态与历史在线率">
-<link rel="canonical" href="https://mc-find.de5.net/status/">
+<meta name="description" content="哈密瓜SMP 事件历史档案：全部已完成事件，按日期倒序，含起止时间、原因、耗时与改动。">
+<link rel="canonical" href="https://mc-find.de5.net/status/events/">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0b0f15;--card:#0f1620;--card2:#1b222d;--line:#243040;--tx:#e8ecf4;--dim:#a9b6c6;
@@ -130,6 +130,28 @@ canvas{width:100%;height:170px;display:block}
 .compstat{background:var(--card2);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--dim);display:inline-block}
 .dot2{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px}
 .dot2.ok{background:var(--ok)}.dot2.bad{background:var(--bad)}.dot2.warn{background:var(--warn)}
+
+/* === 事件档案 v2：日期分组卡片 + 手机适配 === */
+.day{margin-top:16px}
+.day-h{display:flex;align-items:baseline;gap:8px;padding:8px 4px 2px;font-size:13px;font-weight:700;color:#7fb3ff;letter-spacing:.5px}
+.day-h span{color:#5b6b84;font-weight:400;font-size:11.5px;letter-spacing:0}
+.ev{display:block;position:relative;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;transition:border-color .15s,background .15s}
+.ev:hover{border-color:#3b82f6;background:rgba(59,130,246,.05)}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-t{font-family:var(--mono);font-size:12px;color:#7fb3ff;white-space:nowrap}
+.chip{font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(59,130,246,.16);color:#7fb3ff;white-space:nowrap}
+.chip.stop{background:rgba(255,107,107,.16);color:#ff8f8f}
+.ev-name{font-size:15px;font-weight:700;margin-top:5px;padding-right:18px}
+.ev-desc{font-size:13px;color:var(--dim);margin-top:3px;line-height:1.65}
+.ev-go{position:absolute;right:12px;top:14px;color:#5b6b84;font-size:14px;line-height:1}
+@media(max-width:600px){
+  .day-h{font-size:12.5px;padding-top:14px}
+  .ev{padding:11px 12px;border-radius:11px}
+  .ev-name{font-size:14px;margin-top:4px}
+  .ev-desc{font-size:12.5px;line-height:1.6}
+  .ev-t{font-size:11.5px}
+  .ev-go{top:13px;right:10px}
+}
 </style>
 </head>
 <body>
@@ -137,7 +159,7 @@ canvas{width:100%;height:170px;display:block}
 <div class="topbar">
   <a class="brand" href="https://www.hamiguaemoji.de5.net/"><img src="/favicon.png" alt="哈密瓜工作室"><b>哈密瓜工作室</b></a><span class="bsep">·</span><a class="brand" href="/"><b>哈密瓜SMP</b></a>
   <nav class="topnav">
-    <a href="/status/" class="cur">状态总览</a>
+    <a href="/status/">状态总览</a>
     <a href="#trend">在线趋势</a>
     <a href="#feed">实时动态</a>
     <a href="/status/events/" class="cur">事件档案</a>
@@ -177,43 +199,71 @@ function copyAddr(){
 <main class="wrap">
   <div class="banner">
     <h1 class="ok">事件历史档案</h1>
-    <p>哈密瓜SMP 全部已完成事件 · 每条经日志与提交记录核实到分钟</p>
+    <p>哈密瓜SMP 全部已完成事件 · 共 8 件 · 按日期倒序</p>
     <small><a href="/status/" style="color:#7fb3ff">← 返回状态总览</a></small>
   </div>
   <div class="group">
-    <div class="group-title">✅ 已完成事件 <small>· 起止时间 · 原因 · 耗时 · 改动（点击展开详情）</small></div>
-        <a class="notice click" href="/status/incidents/announce-test-20261227/"><div class="d">12-27 15:51 → 15:57 · 耗时 6 分钟</div><div class="t">状态页公告与精简——原因：通知玩家测试阶段回档安排。改动：发布回档预告；删除登录系统/探针/官网三个冗余组件行；趋势图新增悬停显示时刻与人数。<span class="chev">▶</span></div>
-      </a>
+    <div class="group-title">✅ 已完成事件 <small>· 点卡片看每条详情</small></div>
 
-    <a class="notice click" href="/status/incidents/web-v2-20261227/"><div class="d">12-27 15:24 → 15:27 · 耗时 3 分钟</div><div class="t">官网内容大改版——原因：补充服务器介绍类内容。改动：新增「这个服」自介段、最新动态时间线、实时在线人数。<span class="chev">▶</span></div>
+    <div class="day">
+      <div class="day-h">12 月 27 日（周日）<span>5 件</span></div>
+      <a class="ev" href="/status/incidents/announce-test-20261227/">
+        <div class="ev-top"><span class="ev-t">15:51 → 15:57</span><span class="chip">6 分钟</span></div>
+        <div class="ev-name">状态页公告与精简</div>
+        <div class="ev-desc">原因：通知玩家测试阶段回档安排 · 改动：发布回档预告；删除三行冗余组件；趋势图新增悬停显示时刻与人数</div>
+        <span class="ev-go">›</span>
       </a>
+      <a class="ev" href="/status/incidents/web-v2-20261227/">
+        <div class="ev-top"><span class="ev-t">15:24 → 15:27</span><span class="chip">3 分钟</span></div>
+        <div class="ev-name">官网内容大改版</div>
+        <div class="ev-desc">原因：补充服务器介绍类内容 · 改动：新增「这个服」自介段、最新动态时间线、实时在线人数</div>
+        <span class="ev-go">›</span>
+      </a>
+      <a class="ev" href="/status/incidents/cmds-check-20261227/">
+        <div class="ev-top"><span class="ev-t">14:38</span></div>
+        <div class="ev-name">指令手册核验</div>
+        <div class="ev-desc">原因：部分指令未经实证 · 改动：对照 EssentialsX 605 条真实命令，删 8 条不可用指令，保留 11 条全实证</div>
+        <span class="ev-go">›</span>
+      </a>
+      <a class="ev" href="/status/incidents/status-v2-20261227/">
+        <div class="ev-top"><span class="ev-t">12:44</span></div>
+        <div class="ev-name">状态页整页重写</div>
+        <div class="ev-desc">原因：旧版统计卡渲染错乱 · 改动：按 statuspage 模板重构，修复时间戳与数据路径两处 bug</div>
+        <span class="ev-go">›</span>
+      </a>
+      <a class="ev" href="/status/incidents/authme-20261227/">
+        <div class="ev-top"><span class="ev-t">12:21</span><span class="chip stop">停机 25 秒</span><span class="impact">⚠ 影响玩家</span></div>
+        <div class="ev-name">AuthMe 登录系统上线 + McStat 统计接入</div>
+        <div class="ev-desc">改动：AuthMe 6.1.0 启用（/register 注册、未登录冻结移动）；McStat 统计接入</div>
+        <span class="ev-go">›</span>
+      </a>
+    </div>
 
-    <a class="notice click" href="/status/incidents/cmds-check-20261227/"><div class="d">12-27 14:38 · 耗时 —</div><div class="t">指令手册核验——原因：部分指令未经实证。改动：对照 EssentialsX 插件 605 条真实命令，删除 8 条不可用指令，保留 11 条全实证。<span class="chev">▶</span></div>
+    <div class="day">
+      <div class="day-h">12 月 26 日（周六）<span>3 件</span></div>
+      <a class="ev" href="/status/incidents/essentials-20261226/">
+        <div class="ev-top"><span class="ev-t">22:54</span></div>
+        <div class="ev-name">EssentialsX 装机</div>
+        <div class="ev-desc">原因：基础玩家指令需求 · 改动：私聊、传送、设家、屏蔽等指令解禁（未单独停机，随下次重启生效）</div>
+        <span class="ev-go">›</span>
       </a>
-
-    <a class="notice click" href="/status/incidents/status-v2-20261227/"><div class="d">12-27 12:44 · 耗时 —</div><div class="t">状态页整页重写——原因：旧版统计卡渲染错乱（内容溢出到页面尾部）。改动：按专业 statuspage 模板重构，修复时间戳与数据路径两处 bug。<span class="chev">▶</span></div>
+      <a class="ev" href="/status/incidents/web-launch-20261226/">
+        <div class="ev-top"><span class="ev-t">22:28 → 22:44</span><span class="chip">16 分钟</span></div>
+        <div class="ev-name">状态页与指令手册上线</div>
+        <div class="ev-desc">原因：玩家需要查状态与指令 · 改动：新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架</div>
+        <span class="ev-go">›</span>
       </a>
-
-    <a class="notice impact-row click" href="/status/incidents/authme-20261227/"><div class="d">12-27 12:21 · 停机 25 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">AuthMe 登录系统上线 + McStat 统计接入<span class="chev">▶</span></div>
+      <a class="ev" href="/status/incidents/oom-20261226/">
+        <div class="ev-top"><span class="ev-t">22:03:21 → 22:04:14</span><span class="chip stop">停机 53 秒</span><span class="impact">⚠ 影响玩家</span></div>
+        <div class="ev-name">内存过载自动重启（OOM）</div>
+        <div class="ev-desc">原因：内存过载触发 oom-killer · 改动：systemd 自动拉起，53 秒后恢复在线</div>
+        <span class="ev-go">›</span>
       </a>
-
-    <a class="notice click" href="/status/incidents/essentials-20261226/"><div class="d">12-26 22:54 · 耗时 —</div><div class="t">EssentialsX 装机——原因：基础玩家指令需求。改动：私聊/传送/设家/屏蔽等指令解禁（装机 22:54 完成，未单独停机，随下次重启生效）。<span class="chev">▶</span></div>
-      </a>
-
-    <a class="notice click" href="/status/incidents/web-launch-20261226/"><div class="d">12-26 22:28 → 22:44 · 耗时 16 分钟</div><div class="t">状态页与指令手册上线——原因：玩家需要查状态与指令。改动：新增 /status/ 与 /cmds/ 两页，状态页 22:44 重做为 2b2t 骨架。<span class="chev">▶</span></div>
-      </a>
-
-    <a class="notice impact-row click" href="/status/incidents/oom-20261226/"><div class="d">12-26 22:03:21 → 22:04:14 · 耗时 53 秒 <span class="impact">⚠ 影响玩家</span></div><div class="t">内存过载自动重启（OOM）<span class="chev">▶</span></div>
-      </a>
+    </div>
 
   </div>
   <p class="foot">数据来源：服务器日志（journalctl / MC 日志）+ GitHub 提交记录 · <a href="/status/">← 返回状态总览</a></p>
 </main>
 
-<script>
-document.querySelectorAll('.notice.click').forEach(function(n){
-  n.addEventListener('click',function(){n.classList.toggle('open')});
-});
-</script>
 </body>
 </html>

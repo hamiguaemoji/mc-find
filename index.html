@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>哈密瓜生存服 · 22小时在线 Minecraft Java 服务器</title>
-<meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器。Paper 1.21.11 稳定版，22小时在线，正版离线双通，广州机房 BBR 加速直连。地址 mc-find.de5.net，复制即玩。">
-<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,1.21.11,Paper,哈密瓜生存服,mc-find,MC开服">
+<meta name="description" content="哈密瓜生存服：免费公益 Minecraft Java 生存服务器。Paper 26.3 稳定版，22小时在线，正版离线双通，广州机房 BBR 加速直连。地址 mc-find.de5.net，复制即玩。">
+<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,26.3,Paper,哈密瓜生存服,mc-find,MC开服">
 <link rel="preconnect" href="https://api.mcstatus.io"><link rel="dns-prefetch" href="https://api.mcsrvstat.us"><link rel="canonical" href="https://mc-find.de5.net/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="哈密瓜生存服 · 22小时在线">
-<meta property="og:description" content="免费公益 Minecraft Java 生存服，Paper 1.21.11，正版离线双通，广州机房 20ms 直连。">
+<meta property="og:description" content="免费公益 Minecraft Java 生存服，Paper 26.3，正版离线双通，广州机房 20ms 直连。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mc-find.de5.net/">
 <style>
@@ -78,11 +78,12 @@ td:first-child{color:var(--tx);font-weight:600;white-space:nowrap}
 .abtn.pri{background:var(--grad);color:#fff}
 .abtn.ghost{border:1px solid var(--line);color:var(--tx)}
 footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+#meme{text-wrap:balance;line-height:1.55}
 .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--ok);color:var(--ok);padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
 .toast.on{opacity:1}
 @media(max-width:760px){h1{font-size:30px}section{padding:34px 0}.sub{font-size:14px}
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash .d{min-width:0;padding:12px 14px}
-.dash .d b{font-size:19px}.ip{font-size:19px}.ipcard{padding:16px 14px;margin-top:20px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dash .d{min-width:0;padding:10px 6px;text-align:center}
+.dash .d b{font-size:18px}.dash .d span{font-size:11px}.ip{font-size:19px}.ipcard{padding:16px 14px;margin-top:20px}
 .copybtn{width:100%}.badge{font-size:11px;padding:5px 12px}h2{font-size:23px}}
 @media(min-width:760px) and (max-width:1399px){h1{font-size:38px}}
 @media(min-width:1400px){.wrap{max-width:1280px;padding:0 40px}h1{font-size:56px}.sub{font-size:17px}
@@ -153,7 +154,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 
 <header class="wrap"><div class="inner">
   <canvas id="particles"></canvas>
-  <div class="badge">MINECRAFT JAVA · 1.21.11 · 22H ONLINE</div>
+  <div class="badge">MINECRAFT JAVA · 26.3 · 22H ONLINE</div>
   <h1>哈密瓜生存服 <span style="display:inline-block;vertical-align:10px;background:rgba(255,201,77,.14);border:1px solid rgba(255,201,77,.45);color:#ffc94d;font-size:14px;font-weight:700;padding:4px 14px;border-radius:999px;margin-left:10px">夯爆了</span></h1>
   <p class="sub">免费公益生存服 · 正版离线双通 · 广州机房 BBR 直连 · 哈密瓜工作室出品</p>
   <div class="ipcard">
@@ -194,7 +195,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 <section>
   <h2>服务器规格</h2>
   <div class="grid g4">
-    <div class="card"><div class="ico">🧊</div><b>版本</b><p>Java 1.21.11 · Paper 稳定版 · TPS 20.0</p></div>
+    <div class="card"><div class="ico">🧊</div><b>版本</b><p>Java 26.3 · Paper 稳定版 · TPS 20.0</p></div>
     <div class="card"><div class="ico">🌍</div><b>模式</b><p>原版生存 · 正版 / 离线登录均可进入</p></div>
     <div class="card"><div class="ico">⚡</div><b>线路</b><p>广州机房 · BBR 拥塞控制 · 3M 固定带宽</p></div>
     <div class="card"><div class="ico">🛡️</div><b>稳定</b><p>systemd 守护 · 崩溃自动拉起 · 每日自动备份</p></div>
@@ -205,7 +206,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
   <h2>加入方法</h2>
   <div class="card">
     <ol>
-      <li>打开 <b>Minecraft Java 版</b>（推荐 1.21.11 原生版本，其他版本可跨版本兼容进入）</li>
+      <li>打开 <b>Minecraft Java 版</b>（推荐 26.3 原生版本，其他版本可跨版本兼容进入）</li>
       <li>多人游戏 → <b>添加服务器</b></li>
       <li>服务器地址填 <b>mc-find.de5.net</b>（不要加 www，不要加端口）</li>
       <li>保存 → 双击进入，开荒！</li>
@@ -280,7 +281,7 @@ section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-wi
 </div>
 <p style="color:#5b6b84;font-size:12px;margin-top:10px">微信赞赏(给点钱助我更新) · 支付宝收款(哈密瓜emoji)</p>
 </section>
-<footer><p style="color:var(--tx);font-size:14.5px;margin-bottom:14px">哈密瓜SMP —— 规矩还是得立住了，才能让玩家玩得不烧心 🍈</p>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026<br>Powered by Paper 1.21.11 · Guangzhou · BBR<p style="font-size:10px;color:#2e3757;margin:10px 0 0">本服务器不是官方 Minecraft 服务器，与 Mojang Studios 及 Microsoft 无关。</p></footer>
+<footer><p style="color:var(--tx);font-size:14.5px;margin-bottom:14px">哈密瓜SMP —— 规矩还是得立住了，才能让玩家玩得不烧心 🍈</p>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026<br>Powered by Paper 26.3 · Guangzhou · BBR<p style="font-size:10px;color:#2e3757;margin:10px 0 0">本服务器不是官方 Minecraft 服务器，与 Mojang Studios 及 Microsoft 无关。</p></footer>
 
 <script>
 function copyAddr(){
@@ -295,14 +296,14 @@ fetch('https://api.mcsrvstat.us/3/mc-find.de5.net').then(r=>r.json()).then(d=>{
     var pl=d.players&&d.players.online!=null?d.players.online:0,mx=d.players&&d.players.max!=null?d.players.max:'?';
     tx.textContent='服务器在线';
     var meme=document.getElementById('meme');
-    if(meme){meme.style.display='block';meme.textContent=(pl==0?'❓ 没有一个人玩吗？——正是入服的好时机 ——哈甜心':'🎉 '+pl+' 人正在游玩');}
+    if(meme){meme.style.display='block';meme.innerHTML=(pl==0?'❓ 没有一个人玩吗？<br>正是入服的好时机 —— <span style="white-space:nowrap">哈甜心</span>':'🎉 '+pl+' 人正在游玩');}
     
-    document.getElementById('d_ver').textContent=(d.version||'1.21.11');
+    document.getElementById('d_ver').textContent=(d.version||'26.3');
   }else{
     el.classList.add('off');
     tx.textContent='服务器离线或线路繁忙 · 请稍后再试';
     
-    document.getElementById('d_ver').textContent='1.21.11';
+    document.getElementById('d_ver').textContent='26.3';
   }
 }).catch(function(){
   document.getElementById('stxt').textContent='状态检测不可用 · 不代表服务器离线';

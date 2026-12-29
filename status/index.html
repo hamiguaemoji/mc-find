@@ -182,7 +182,7 @@ a.notice{display:block;text-decoration:none;color:inherit}
 
     <div class="comp">
       <div class="comp-head">
-        <span class="comp-name">主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">Paper 1.21.11</span></span>
+        <span class="comp-name">主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">Paper 26.3</span></span>
         <span class="comp-status" id="st_main">检测中…</span>
       </div>
       <div class="comp-uptime">在线率 <b id="up_main">--</b> · 玩家 <b id="pl_main">--</b> · TPS <b id="tps_main">--</b></div>
@@ -278,7 +278,7 @@ function poll(){
       main.textContent=ok?'运行正常':'重大中断';main.classList.toggle('bad',!ok);
       document.getElementById('pl_main').textContent=d.players.online;
       document.getElementById('k_now').textContent=d.players.online;
-      if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'1.21.11')+'</span>';
+      if(d.version&&typeof d.version=='object')document.querySelector('.comp-name').innerHTML='主服务器 <span style="font-family:var(--mono);color:var(--dim);font-size:12.5px">'+(d.version.name_clean||d.version.name||'26.3')+'</span>';
       var probe=document.getElementById('st_probe');probe.textContent=ok?'运行正常':'数据源降级';
       
       var big=document.getElementById('big'),sl=document.getElementById('sline');
