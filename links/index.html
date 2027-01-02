@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>收录与导航 · 哈密瓜SMP</title>
+<meta name="description" content="哈密瓜SMP 被收录的 Minecraft 服务器列表站导航：mclists.cn、mcserv.org、findmcserver.cn、minebuff.com、minelist.eu。">
+<meta name="keywords" content="Minecraft Java 服务器,免费MC服务器,生存服,26.3,Paper,哈密瓜生存服,mc-find,MC开服">
+<link rel="preconnect" href="https://api.mcstatus.io"><link rel="dns-prefetch" href="https://api.mcsrvstat.us"><link rel="canonical" href="https://mc-find.de5.net/links/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="哈密瓜生存服 · 22小时在线">
+<meta property="og:description" content="免费公益 Minecraft Java 生存服，Paper 26.3，正版离线双通，广州机房 20ms 直连。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mc-find.de5.net/">
+<style>
+:root{--bg:#0b0f15;--card:#0f1620;--card2:#1b222d;--line:#243040;
+      --tx:#e8ecf4;--dim:#a9b6c6;--cy:#3b82f6;--ac:#3b82f6;--pu:#1d4ed8;--ok:#3ee08f;--gold:#ffc94d;
+      --grad:linear-gradient(135deg,#3b82f6,#1d4ed8);--mono:Consolas,"JetBrains Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"MiSans","PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+      background:radial-gradient(ellipse at 12% 0%,rgba(123,47,247,.2),transparent 50%),
+                 radial-gradient(ellipse at 88% 8%,rgba(0,212,255,.14),transparent 50%)}
+.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,212,255,.45);border-radius:99px;font-size:13px;color:#7fb3ff;letter-spacing:2px}
+h1{font-size:44px;margin:18px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.sub{color:var(--dim);font-size:16px}
+header{padding:64px 0 36px;text-align:center;position:relative;overflow:hidden}
+#particles{position:absolute;inset:0;opacity:.5}
+header .inner{position:relative}
+.ipcard{margin:26px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
+.ipcard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(0,212,255,.09) 50%,transparent 70%);animation:sheen 4s infinite}
+@keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ip{font-family:var(--mono);font-size:25px;color:#7fb3ff;font-weight:700}
+.ip small{font-size:13px;color:var(--dim);font-weight:400;display:block;margin-top:4px}
+.copybtn{margin-top:14px;display:inline-block;background:var(--grad);color:#fff;border:none;font-size:14px;font-weight:700;padding:11px 26px;border-radius:12px;cursor:pointer;font-family:inherit}
+.copybtn:active{opacity:.8}
+.status{margin:16px auto 0;max-width:560px;font-size:14px;color:var(--dim)}
+.status .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#666;vertical-align:middle}
+.status.on .dot{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.5s infinite}
+.status.off .dot{background:#ff6b6b}
+@keyframes pulse{50%{opacity:.5}}
+.dash{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.dash .d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;min-width:110px}
+.dash .d b{display:block;font-size:22px;color:#7fb3ff;font-family:var(--mono)}
+.dash .d span{font-size:12px;color:var(--dim)}
+section{padding:46px 0}
+h2{font-size:27px;margin-bottom:6px}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--grad);border-radius:2px;margin-top:8px}
+.grid{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card b{color:#7fb3ff}
+.card .ico{font-size:26px}
+.card p{color:var(--dim);font-size:14px;margin-top:6px}
+ol{margin:8px 0 0 20px}
+ol li{margin:6px 0}
+.mono{font-family:var(--mono);color:#7fb3ff}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:#7fb3ff}
+details p{margin-top:10px;color:var(--dim);font-size:15px}
+.warn{background:rgba(255,201,77,.07);border:1px solid rgba(255,201,77,.4);border-radius:14px;padding:18px 22px;font-size:14px}
+.timeline{margin-top:20px;border-left:2px solid rgba(0,212,255,.4);padding-left:20px}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+.tl-item b{color:#7fb3ff}
+.tl-item span{display:block;color:var(--dim);font-size:14px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.ph{aspect-ratio:4/3;background:var(--card2);border:1px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5b6b84;font-size:13px;text-align:center;padding:8px}
+.ph .ico{font-size:26px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--dim)}
+td:first-child{color:var(--tx);font-weight:600;white-space:nowrap}
+.btnrow{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.abtn{display:inline-block;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none}
+.abtn.pri{background:var(--grad);color:#fff}
+.abtn.ghost{border:1px solid var(--line);color:var(--tx)}
+footer{text-align:center;padding:36px 0;color:#5b6b84;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+#meme{text-wrap:balance;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--ok);color:var(--ok);padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+@media(max-width:760px){h1{font-size:30px}section{padding:34px 0}.sub{font-size:14px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dash .d{min-width:0;padding:10px 6px;text-align:center}
+.dash .d b{font-size:18px}.dash .d span{font-size:11px}.ip{font-size:19px}.ipcard{padding:16px 14px;margin-top:20px}
+.copybtn{width:100%}.badge{font-size:11px;padding:5px 12px}h2{font-size:23px}}
+@media(min-width:760px) and (max-width:1399px){h1{font-size:38px}}
+@media(min-width:1400px){.wrap{max-width:1280px;padding:0 40px}h1{font-size:56px}.sub{font-size:17px}
+section{padding:58px 0}h2{font-size:31px}.card{padding:24px 26px}.dash .d{min-width:130px;padding:16px 24px}
+.dash .d b{font-size:26px}.ip{font-size:28px}.ipcard{padding:24px 28px;max-width:640px}
+.grid{gap:18px}.status{max-width:640px;font-size:15px}.copybtn{font-size:15px;padding:13px 30px}}
+
+
+/* 顶栏(隐盾同款) */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+        padding:10px 20px;background:rgba(11,15,21,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tx);flex:0 0 auto}
+.brand img{width:26px;height:26px;border-radius:10px}
+.bsep{color:#5b6b84;font-weight:400;margin:0 2px}.brand b{font-size:15px;font-weight:700;letter-spacing:.5px}
+.topnav{display:flex;gap:4px;margin-left:8px}
+.topnav a{color:var(--dim);text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.topnav a.cur{color:var(--tx);background:rgba(59,130,246,.22)}
+.topbar-sp{flex:1}
+.topbar-copy{font-size:13.5px;color:#fff;background:var(--ac,#3b82f6);padding:8px 16px;border-radius:999px;font-weight:600;flex:0 0 auto;border:none;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+.topbar-menu{display:none;background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:15px;padding:7px 11px;border-radius:999px;font-family:inherit;cursor:pointer}
+@media(max-width:900px){.topnav{display:none}.topbar-menu{display:block}}
+@media(max-width:600px){.topbar{gap:8px;padding:10px 12px}.topbar>.brand:first-child b{display:none}.topbar .bsep{display:none}.brand img{width:24px;height:24px}.brand b{font-size:14px}.topbar-copy{padding:7px 10px;font-size:12px}.topbar-menu{padding:6px 10px;flex:0 0 auto}.bsep{color:#5b6b84;font-weight:400;margin:0 2px}.brand b{font-size:14px}.topbar{padding:10px 14px}.topbar-copy{padding:7px 12px;font-size:12.5px}}
+.drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:30}
+.drawer-mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:236px;background:#0f1620;border-right:1px solid var(--line);
+        transform:translateX(-100%);transition:transform .24s ease;z-index:31;padding:16px 12px;overflow-y:auto}
+.drawer.on{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px;font-size:15px;font-weight:700;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer-close{background:none;border:none;color:var(--dim);font-size:22px;line-height:1;font-family:inherit;cursor:pointer}
+.drawer a{display:block;color:var(--tx);text-decoration:none;font-size:14px;padding:11px 8px;border-radius:9px}
+.drawer a:active{background:rgba(255,255,255,.06)}
+.dicon{width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-4px}
+
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header class="wrap"><div class="inner" style="text-align:center">
+  <div class="badge">LISTED ON</div>
+  <h1>收录与导航</h1>
+  <p class="sub">哈密瓜SMP 在下面这些 Minecraft 服务器列表站都能找到——点进去可以投票、看评价。</p>
+  <p class="sub" style="margin-top:10px"><a href="/" style="color:#7fb3ff">← 回官网首页</a></p>
+</div></header>
+
+<section class="wrap">
+<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px"><div><b><a href="https://www.mclists.cn/server/10908.html" target="_blank" rel="noopener" style="color:#7fb3ff">mclists.cn</a></b><p style="margin:4px 0 0;font-size:13px">MCLists · 国内老牌服务器列表，SID 10908</p></div><span style="color:#5b6b84;font-size:12px">↗</span></div>
+<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px"><div><b><a href="https://mcserv.org/cn/servers/hamigua-smp" target="_blank" rel="noopener" style="color:#7fb3ff">mcserv.org</a></b><p style="margin:4px 0 0;font-size:13px">MCServ · 每天可以投一票</p></div><span style="color:#5b6b84;font-size:12px">↗</span></div>
+<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px"><div><b><a href="https://www.findmcserver.cn/server/183" target="_blank" rel="noopener" style="color:#7fb3ff">findmcserver.cn</a></b><p style="margin:4px 0 0;font-size:13px">FindMCServer.cn · 有实时在线与标签</p></div><span style="color:#5b6b84;font-size:12px">↗</span></div>
+<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px"><div><b><a href="https://minebuff.com/zh-cn/servers/%E5%93%88%E5%AF%86%E7%93%9Csmp" target="_blank" rel="noopener" style="color:#7fb3ff">minebuff.com</a></b><p style="margin:4px 0 0;font-size:13px">MineBuff · 中文界面的服务器库</p></div><span style="color:#5b6b84;font-size:12px">↗</span></div>
+<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px"><div><b><a href="https://minelist.eu/zh/" target="_blank" rel="noopener" style="color:#7fb3ff">minelist.eu</a></b><p style="margin:4px 0 0;font-size:13px">MineList.eu · 多语言（含中文）欧洲列表站</p></div><span style="color:#5b6b84;font-size:12px">↗</span></div>
+<div class="card" style="margin-top:22px">
+  <p style="margin:0;font-size:13px;color:var(--dim)">还有 2 家（play.mcmod.cn 找服玩、mcfuns.net）正在审核中，过审后会补到这里。服务器地址：<span class="mono">mc-find.de5.net</span> · <span class="mono">25565</span></p>
+</div>
+</section>
+
+<footer><p style="color:var(--tx);font-size:14.5px;margin-bottom:14px">哈密瓜SMP —— 规矩还是得立住了，才能让玩家玩得不烧心 🍈</p>哈密瓜工作室 · 本服与官网由一名初一学生独立维护 · © 2026<br>Powered by Paper 26.3 · Guangzhou · BBR<p style="font-size:12.5px;margin:12px 0 0"><a href="/terms/" style="color:#7fb3ff">免责声明</a> · <a href="/logs/" style="color:#7fb3ff">日志政策</a> · <a href="/privacy/" style="color:#7fb3ff">隐私政策</a></p><p style="font-size:10px;color:#2e3757;margin:10px 0 0">本服务器不是官方 Minecraft 服务器，与 Mojang Studios 及 Microsoft 无关。</p></footer>
+</body>
+</html>
