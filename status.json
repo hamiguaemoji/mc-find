@@ -1,1 +1,1 @@
-{"online": false, "err": "[Errno 111] Connection refused", "ts": 1798916960}
+{"online": true, "players": {"max": 20, "online": 0}, "version": {"name": "Paper 26.3", "protocol": 763}, "ts": 1798917260}
