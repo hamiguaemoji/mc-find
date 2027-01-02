@@ -15,6 +15,15 @@ jobs:
           curl -s --max-time 30 http://8.138.94.21:8443/history.json > history.json || echo "[]" > history.json
           curl -s --max-time 30 http://8.138.94.21:8443/mcstat.json > mcstat.json || echo "{}" > mcstat.json
           curl -s --max-time 30 http://8.138.94.21:8443/events.json > events.json || echo "{}" > events.json
+      - name: scrub ips
+        run: |
+          python3 - <<'EOF'
+          import json,re
+          d=json.load(open('events.json'))
+          for e in d.get('events',[]):
+              if e.get('player'): e['player']=re.sub(r'\[.*$','',e['player']).strip()
+          json.dump(d,open('events.json','w'),ensure_ascii=False)
+          EOF
       - name: commit
         run: |
           git config user.name hamiguaemoji
